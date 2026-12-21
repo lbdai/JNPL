@@ -61,7 +61,8 @@ JPNL/
 Frontend đang ở **chế độ phục hồi tạm thời**:
 
 - `frontend/src/App.jsx` hiện bị cắt giữa component `QuizGame`, chưa có phần kết thúc và `export default App`.
-- `frontend/src/index.jsx` hiện hiển thị cổng đăng nhập/đăng ký độc lập; sau khi xác thực, nó nạp `frontend/public/recovery/index.js` và `index.css`.
+- `frontend/src/index.jsx` hiện hiển thị cổng đăng nhập/đăng ký độc lập; sau khi xác thực, nó nạp `frontend/public/recovery/index.js` và `index.css`. Khi đã đăng nhập, thanh điều khiển hiển thị tên tài khoản và nút đăng xuất.
+- Entry gắn Bearer token vào request `/api/*`, kiểm tra token với `/api/auth/me` khi tải trang và xóa phiên phía server qua `/api/auth/logout` khi đăng xuất.
 - Bundle trong `public/recovery/` là bản build cũ lấy từ `frontend/dist/`, chưa được biên dịch lại từ mã nguồn React hiện tại. Entry hiện tại không import `App.jsx`, vì vậy lệnh build có thể thành công dù `App.jsx` chưa được khôi phục.
 - Không xóa thư mục `frontend/public/recovery/` hoặc đổi cách nạp app cho đến khi `App.jsx` được khôi phục/viết lại và xác nhận build + các luồng học hoạt động.
 - Bundle phục hồi giúp giữ ứng dụng dùng được, nhưng chưa phải cấu trúc frontend chuẩn để tiếp tục phát triển lâu dài. Nên khôi phục `App.jsx` từ backup an toàn rồi đưa đăng nhập về luồng React chính.

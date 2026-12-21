@@ -58,6 +58,10 @@ function addAuthStyles() {
     .jpnl-auth-error{margin:14px 0;padding:11px 13px;border-radius:10px;background:#fff0ef;color:#a5342d;font-size:14px;line-height:1.5}.jpnl-auth-submit{width:100%;margin-top:8px;padding:13px;border:0;border-radius:11px;background:#c8443b;color:#fff;font:inherit;font-weight:800;cursor:pointer}.jpnl-auth-submit:disabled{opacity:.65;cursor:wait}
     .jpnl-auth-footer{margin:18px 0 0;text-align:center;color:#6f7480;font-size:14px}.jpnl-auth-footer button{border:0;background:none;color:#a5342d;font:inherit;font-weight:700;text-decoration:underline;cursor:pointer}
     .jpnl-auth-loading{min-height:100vh;display:grid;place-items:center;color:#6f7480;font:16px system-ui,sans-serif}
+    .jpnl-session-controls{position:fixed;top:12px;right:12px;z-index:10000;display:flex;align-items:center;gap:10px;padding:8px 10px 8px 14px;border:1px solid #e7e1d6;border-radius:999px;background:#fff;box-shadow:0 4px 14px #1f24301c;color:#1f2430;font:13px system-ui,sans-serif}
+    .jpnl-session-controls button{border:0;border-radius:999px;padding:7px 11px;background:#c8443b;color:#fff;font:inherit;font-weight:700;cursor:pointer}
+    .jpnl-session-controls button:disabled{opacity:.65;cursor:wait}
+    @media(max-width:480px){.jpnl-session-controls{top:8px;right:8px;gap:6px;padding:6px 7px 6px 10px}.jpnl-session-controls span{max-width:120px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}}
   `;
   document.head.appendChild(style);
 }
@@ -117,16 +121,55 @@ function showAuth(mode = "login", message = "") {
       if (!response.ok) return showAuth(mode, result.error || `Không thể đăng nhập (HTTP ${response.status}).`);
       if (!result.token) return showAuth(mode, "Máy chủ chưa trả về token đăng nhập.");
       setToken(result.token);
-      await startApp();
+      await startApp(result.user);
     } catch (error) {
       showAuth(mode, `Không kết nối được máy chủ: ${error.message}`);
     }
   });
 }
 
-async function startApp() {
+function hideSessionControls() {
+  document.getElementById("jpnl-session-controls")?.remove();
+}
+
+function showSessionControls(user) {
+  hideSessionControls();
+  const controls = document.createElement("div");
+  controls.id = "jpnl-session-controls";
+  controls.className = "jpnl-session-controls";
+  const name = user?.display_name || user?.username || "Tài khoản";
+  const label = document.createElement("span");
+  label.textContent = `Xin chào, ${name}`;
+  const logout = document.createElement("button");
+  logout.type = "button";
+  logout.textContent = "Đăng xuất";
+  logout.addEventListener("click", async () => {
+    logout.disabled = true;
+    logout.textContent = "Đang thoát…";
+    const token = getToken();
+    try {
+      if (token) {
+        await originalFetch(`${API}/auth/logout`, {
+          method: "POST",
+          headers: { Authorization: `Bearer ${token}` },
+        });
+      }
+    } catch {
+      // Always clear local credentials, even when the server is unreachable.
+    } finally {
+      setToken("");
+      hideSessionControls();
+      window.location.reload();
+    }
+  });
+  controls.append(label, logout);
+  document.body.appendChild(controls);
+}
+
+async function startApp(user) {
   if (appStarted) return;
   appStarted = true;
+  showSessionControls(user);
   root.innerHTML = `<div class="jpnl-auth-loading">Đang tải lộ trình học…</div>`;
   const css = document.createElement("link");
   css.rel = "stylesheet";
@@ -142,6 +185,7 @@ async function startApp() {
   script.src = "/recovery/index.js";
   script.addEventListener("error", () => {
     appStarted = false;
+    hideSessionControls();
     showAuth("login", "Không tải được ứng dụng. Hãy tải lại trang hoặc kiểm tra máy chủ.");
   }, { once: true });
   document.body.appendChild(script);
@@ -155,7 +199,10 @@ async function initialize() {
       const response = await originalFetch(`${API}/auth/me`, {
         headers: { Authorization: `Bearer ${token}` },
       });
-      if (response.ok) return startApp();
+      if (response.ok) {
+        const result = await response.json().catch(() => ({}));
+        return startApp(result.user);
+      }
     } catch {
       // Show the sign-in form if the auth service cannot be reached.
     }
