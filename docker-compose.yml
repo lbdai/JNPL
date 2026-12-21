@@ -1,0 +1,35 @@
+services:
+  db:
+    image: mysql:8.0
+    container_name: jpnl_db
+    restart: unless-stopped
+    environment:
+      MYSQL_ROOT_PASSWORD: rootpass
+      MYSQL_DATABASE: jpnl
+      MYSQL_USER: jpnl_user
+      MYSQL_PASSWORD: jpnlpass
+    volumes:
+      - ./init.sql:/docker-entrypoint-initdb.d/init.sql:ro
+    ports:
+      - "3306:3306"
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-u", "root", "-p rootpass"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  backend:
+    image: jpnl-backend:latest
+    container_name: jpnl_backend
+    restart: unless-stopped
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      DB_HOST: db
+      DB_USER: jpnl_user
+      DB_PASSWORD: jpnlpass
+      DB_NAME: jpnl
+      PORT: 5000
+    ports:
+      - "5000:5000"
