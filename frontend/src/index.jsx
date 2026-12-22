@@ -1,3 +1,10 @@
+import { StrictMode } from "react";
+import { createRoot } from "react-dom/client";
+import KanaKanji from "./KanaKanji.jsx";
+import Sentences from "./Sentences.jsx";
+import "./kana.css";
+import "./sentences.css";
+
 const API = "/api";
 const TOKEN_KEY = "jpnl_token";
 const root = document.getElementById("root");
@@ -61,7 +68,9 @@ function addAuthStyles() {
     .jpnl-session-controls{position:fixed;top:12px;right:12px;z-index:10000;display:flex;align-items:center;gap:10px;padding:8px 10px 8px 14px;border:1px solid #e7e1d6;border-radius:999px;background:#fff;box-shadow:0 4px 14px #1f24301c;color:#1f2430;font:13px system-ui,sans-serif}
     .jpnl-session-controls button{border:0;border-radius:999px;padding:7px 11px;background:#c8443b;color:#fff;font:inherit;font-weight:700;cursor:pointer}
     .jpnl-session-controls button:disabled{opacity:.65;cursor:wait}
-    @media(max-width:480px){.jpnl-session-controls{top:8px;right:8px;gap:6px;padding:6px 7px 6px 10px}.jpnl-session-controls span{max-width:120px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}}
+    .jpnl-session-link{padding:7px 11px;border-radius:999px;background:#2f5d62;color:#fff;font-weight:700;text-decoration:none;white-space:nowrap}
+    .jpnl-session-link:hover{background:#234549}
+    @media(max-width:560px){.jpnl-session-controls{top:8px;right:8px;gap:5px;padding:6px 7px 6px 10px;font-size:12px}.jpnl-session-controls span{display:none}.jpnl-session-link{padding:6px 9px}.jpnl-session-controls button{padding:6px 9px}}
   `;
   document.head.appendChild(style);
 }
@@ -133,11 +142,20 @@ function hideSessionControls() {
 }
 
 function showSessionControls(user) {
+  addAuthStyles();
   hideSessionControls();
   const controls = document.createElement("div");
   controls.id = "jpnl-session-controls";
   controls.className = "jpnl-session-controls";
   const name = user?.display_name || user?.username || "Tài khoản";
+  const sentenceLink = document.createElement("a");
+  sentenceLink.className = "jpnl-session-link";
+  sentenceLink.href = "/sentences";
+  sentenceLink.textContent = "🧩 Cấu trúc câu";
+  const kanaLink = document.createElement("a");
+  kanaLink.className = "jpnl-session-link";
+  kanaLink.href = "/kana";
+  kanaLink.textContent = "🔤 Kana & Kanji";
   const label = document.createElement("span");
   label.textContent = `Xin chào, ${name}`;
   const logout = document.createElement("button");
@@ -162,7 +180,7 @@ function showSessionControls(user) {
       window.location.reload();
     }
   });
-  controls.append(label, logout);
+  controls.append(sentenceLink, kanaLink, label, logout);
   document.body.appendChild(controls);
 }
 
@@ -211,4 +229,24 @@ async function initialize() {
   showAuth("login");
 }
 
-initialize();
+const currentPath = window.location.pathname.replace(/\/+$/, "") || "/";
+if (currentPath === "/kana" || currentPath.startsWith("/kana/")) {
+  createRoot(root).render(
+    <StrictMode>
+      <KanaKanji />
+    </StrictMode>
+  );
+} else if (
+  currentPath === "/sentences" ||
+  currentPath.startsWith("/sentences/") ||
+  currentPath === "/grammar" ||
+  currentPath.startsWith("/grammar/")
+) {
+  createRoot(root).render(
+    <StrictMode>
+      <Sentences />
+    </StrictMode>
+  );
+} else {
+  initialize();
+}

@@ -103,6 +103,39 @@ def ensure_schema(conn):
         """
     )
 
+    # Per-learner progress for the Hiragana / Katakana / Kanji screen.
+    # item_key uses utf8mb4_bin so は/ば and パ/バ stay distinct.
+    cur.execute(
+        """
+        CREATE TABLE IF NOT EXISTS kana_progress (
+            id INT AUTO_INCREMENT PRIMARY KEY,
+            user_id INT NOT NULL,
+            item_key VARCHAR(32) COLLATE utf8mb4_bin NOT NULL,
+            learned TINYINT(1) NOT NULL DEFAULT 0,
+            updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+            UNIQUE KEY uq_kana_user_item (user_id, item_key),
+            KEY idx_kana_user (user_id),
+            FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE
+        ) DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci
+        """
+    )
+
+    # Per-learner progress for the sentence-pattern (grammar) N5-N1 screen.
+    cur.execute(
+        """
+        CREATE TABLE IF NOT EXISTS sentence_progress (
+            id INT AUTO_INCREMENT PRIMARY KEY,
+            user_id INT NOT NULL,
+            item_key VARCHAR(32) COLLATE utf8mb4_bin NOT NULL,
+            learned TINYINT(1) NOT NULL DEFAULT 0,
+            updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+            UNIQUE KEY uq_sentence_user_item (user_id, item_key),
+            KEY idx_sentence_user (user_id),
+            FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE
+        ) DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci
+        """
+    )
+
     cur.execute(
         """
         CREATE TABLE IF NOT EXISTS vocab (

@@ -13,6 +13,8 @@ TOTAL_WORDS = 750
 
 # ---------------------------------------------------------------- rules -----
 VOCAB_POINTS = 2
+KANA_POINTS = 2
+SENTENCE_POINTS = 2
 QUIZ_POINTS_PER_CORRECT = 10
 QUIZ_PERFECT_BONUS = 20
 QUIZ_FIRST_BONUS = 20
@@ -26,6 +28,8 @@ ROLEPLAY_FIRST_CLEAR_BONUS = 30
 
 CATEGORIES = [
     {"key": "vocab", "label": "Học từ vựng", "emoji": "🖼️", "unit": "từ đã nhớ"},
+    {"key": "kana", "label": "Học Kana & Kanji", "emoji": "🔤", "unit": "chữ đã nhớ"},
+    {"key": "sentence", "label": "Học cấu trúc câu", "emoji": "🧩", "unit": "mẫu câu đã nhớ"},
     {"key": "quiz", "label": "Bài kiểm tra", "emoji": "📝", "unit": "bài đã làm"},
     {"key": "boss", "label": "Đấu Boss", "emoji": "⚔️", "unit": "trận đã đấu"},
     {"key": "game", "label": "Trò chơi từ vựng", "emoji": "🎮", "unit": "ván đã chơi"},
@@ -41,6 +45,26 @@ RULES = [
             f"+{VOCAB_POINTS} điểm kinh nghiệm cho mỗi từ bé đánh dấu “Đã nhớ” lần đầu "
             f"(tối đa {30 * VOCAB_POINTS} điểm/ngày).",
             "Bỏ đánh dấu hoặc học lại từ cũ không bị trừ điểm và không cộng thêm điểm.",
+        ],
+    },
+    {
+        "kind": "kana",
+        "emoji": "🔤",
+        "title": "Học Kana & Kanji",
+        "items": [
+            f"+{KANA_POINTS} điểm kinh nghiệm cho mỗi chữ Hiragana, Katakana hoặc Kanji "
+            "bé đánh dấu “Đã nhớ” lần đầu.",
+            "Bỏ đánh dấu hoặc học lại chữ cũ không bị trừ điểm và không cộng thêm điểm.",
+        ],
+    },
+    {
+        "kind": "sentence",
+        "emoji": "🧩",
+        "title": "Học cấu trúc câu",
+        "items": [
+            f"+{SENTENCE_POINTS} điểm kinh nghiệm cho mỗi mẫu câu N5–N1 "
+            "bé đánh dấu “Đã nhớ” lần đầu.",
+            "Bỏ đánh dấu hoặc học lại mẫu câu cũ không bị trừ điểm và không cộng thêm điểm.",
         ],
     },
     {
@@ -211,6 +235,16 @@ def build_badges(counts):
          counts["learned_words"] >= 50),
         ("word_300", "📚", "Bậc thầy từ vựng", "Đã nhớ 300 từ vựng.",
          counts["learned_words"] >= 300),
+        ("kana_hiragana", "🔤", "Bảng chữ Hiragana", "Học thuộc cả 46 chữ Hiragana.",
+         counts["hiragana_learned"] >= 46),
+        ("kana_katakana", "🔡", "Bảng chữ Katakana", "Học thuộc cả 46 chữ Katakana.",
+         counts["katakana_learned"] >= 46),
+        ("kanji_50", "🈶", "Nhà Hán tự nhí", "Đã nhớ 50 chữ Kanji N5.",
+         counts["kanji_learned"] >= 50),
+        ("sentence_25", "🧩", "Thợ ghép câu", "Đã nhớ 25 mẫu câu N5–N1.",
+         counts.get("sentence_learned", 0) >= 25),
+        ("sentence_100", "🏯", "Kiến trúc sư câu", "Đã nhớ toàn bộ 100 mẫu câu N5–N1.",
+         counts.get("sentence_learned", 0) >= 100),
         ("quiz_first", "✏️", "Thí sinh nhí", "Hoàn thành bài kiểm tra đầu tiên.",
          counts["quiz_days"] >= 1),
         ("quiz_perfect", "💯", "Điểm tuyệt đối", "Đúng hết tất cả câu trong một bài kiểm tra.",
@@ -310,6 +344,23 @@ def score_summary(conn, user_id):
         )
         roleplay_first = int(cur.fetchone()[0])
 
+        cur.execute(
+            "SELECT item_key FROM kana_progress WHERE user_id = %s AND learned = 1",
+            (user_id,),
+        )
+        kana_learned = {"hiragana": 0, "katakana": 0, "kanji": 0}
+        for (item_key,) in cur.fetchall():
+            prefix = item_key.split(":", 1)[0]
+            if prefix in kana_learned:
+                kana_learned[prefix] += 1
+        kana_total = sum(kana_learned.values())
+
+        cur.execute(
+            "SELECT COUNT(*) FROM sentence_progress WHERE user_id = %s AND learned = 1",
+            (user_id,),
+        )
+        sentence_learned = int(cur.fetchone()[0])
+
         cur.execute("SELECT COUNT(*) FROM vocab")
         total_words = int(cur.fetchone()[0]) or TOTAL_WORDS
 
@@ -320,6 +371,11 @@ def score_summary(conn, user_id):
             "total_points": total,
             "learned_words": learned_words,
             "total_words": total_words,
+            "hiragana_learned": kana_learned["hiragana"],
+            "katakana_learned": kana_learned["katakana"],
+            "kanji_learned": kana_learned["kanji"],
+            "kana_learned": kana_total,
+            "sentence_learned": sentence_learned,
             "quiz_attempts": quiz_attempts,
             "quiz_days": quiz_days,
             "quiz_perfect": quiz_perfect,
@@ -336,6 +392,8 @@ def score_summary(conn, user_id):
 
         kind_counts = {
             "vocab": learned_words,
+            "kana": kana_total,
+            "sentence": sentence_learned,
             "quiz": quiz_attempts,
             "boss": boss_attempts,
             "game": agg.get("game", (0, 0))[1],

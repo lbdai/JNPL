@@ -1,0 +1,795 @@
+/* ---------------------------------------------------- Kana & Kanji page --- */
+.kana-app {
+  --kana-brand: #c8443b;
+  --kana-brand-dark: #a5342d;
+  --kana-accent: #2f5d62;
+  --kana-ink: #1f2430;
+  --kana-muted: #6f7480;
+  --kana-line: #e7e1d6;
+  --kana-surface: #ffffff;
+  --kana-bg: #f6f3ee;
+  min-height: 100vh;
+  background:
+    radial-gradient(1100px 500px at 85% -10%, rgba(200, 68, 59, 0.08), transparent 60%),
+    radial-gradient(900px 480px at -10% 20%, rgba(47, 93, 98, 0.08), transparent 60%),
+    var(--kana-bg);
+  color: var(--kana-ink);
+  font-family: "Segoe UI", system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif;
+  line-height: 1.55;
+  padding-bottom: 60px;
+}
+
+.kana-center {
+  display: grid;
+  place-items: center;
+  padding: 24px;
+}
+
+.kana-loader {
+  padding: 22px 28px;
+  border-radius: 18px;
+  background: var(--kana-surface);
+  box-shadow: 0 12px 32px rgba(31, 36, 48, 0.09);
+  font-weight: 600;
+  color: var(--kana-muted);
+}
+
+.kana-panel {
+  background: var(--kana-surface);
+  border: 1px solid var(--kana-line);
+  border-radius: 20px;
+  box-shadow: 0 12px 32px rgba(31, 36, 48, 0.09);
+}
+
+.kana-auth-card {
+  width: min(460px, 100%);
+  padding: 36px 30px;
+  text-align: center;
+}
+
+.kana-auth-emoji {
+  font-size: 44px;
+  display: block;
+  margin-bottom: 10px;
+}
+
+.kana-auth-card h1 {
+  margin: 0 0 8px;
+  font-size: 24px;
+}
+
+.kana-auth-card p {
+  margin: 0 0 20px;
+  color: var(--kana-muted);
+}
+
+.kana-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  border: 1px solid var(--kana-line);
+  border-radius: 12px;
+  background: #fff;
+  color: var(--kana-ink);
+  padding: 10px 16px;
+  font: inherit;
+  font-weight: 700;
+  text-decoration: none;
+  cursor: pointer;
+  transition: transform 0.12s ease, box-shadow 0.12s ease, background 0.12s ease;
+}
+
+.kana-btn:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 6px 16px rgba(31, 36, 48, 0.12);
+}
+
+.kana-btn-primary {
+  background: var(--kana-brand);
+  border-color: var(--kana-brand);
+  color: #fff;
+}
+
+.kana-btn-primary:hover {
+  background: var(--kana-brand-dark);
+}
+
+.kana-btn-ghost {
+  background: transparent;
+  border-color: transparent;
+  color: var(--kana-muted);
+}
+
+.kana-btn-speak {
+  background: #eef5f5;
+  border-color: #cfe0e0;
+  color: var(--kana-accent);
+}
+
+.kana-btn-done {
+  background: #e9f5ec;
+  border-color: #b9dfc3;
+  color: #2e7d32;
+}
+
+/* --------------------------------------------------------------- hero --- */
+.kana-hero {
+  background:
+    radial-gradient(600px 300px at 90% 0%, rgba(200, 68, 59, 0.45), transparent 60%),
+    radial-gradient(500px 280px at 10% 100%, rgba(47, 93, 98, 0.55), transparent 60%),
+    linear-gradient(135deg, #202537 0%, #2c2440 100%);
+  color: #fff;
+  padding: 24px 20px 30px;
+}
+
+.kana-hero-inner {
+  max-width: 1080px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: 18px;
+}
+
+.kana-back {
+  color: rgba(255, 255, 255, 0.86);
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 14px;
+  padding: 8px 12px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.24);
+  white-space: nowrap;
+}
+
+.kana-back:hover {
+  background: rgba(255, 255, 255, 0.12);
+}
+
+.kana-hero-title {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  min-width: 0;
+}
+
+.kana-hero-mark {
+  display: grid;
+  place-items: center;
+  width: 58px;
+  height: 58px;
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.14);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  font-size: 32px;
+  font-weight: 800;
+  flex: none;
+}
+
+.kana-hero-title h1 {
+  margin: 0;
+  font-size: clamp(20px, 2.4vw, 28px);
+}
+
+.kana-hero-title p {
+  margin: 4px 0 0;
+  color: rgba(255, 255, 255, 0.76);
+  font-size: 14px;
+}
+
+.kana-hero-score {
+  text-align: right;
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-radius: 14px;
+  padding: 10px 16px;
+  white-space: nowrap;
+}
+
+.kana-hero-score strong {
+  font-size: 24px;
+  display: block;
+  line-height: 1.1;
+}
+
+.kana-hero-score span {
+  font-size: 12px;
+  color: rgba(255, 255, 255, 0.76);
+}
+
+/* --------------------------------------------------------------- main --- */
+.kana-main {
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: 22px 20px 0;
+}
+
+.kana-stats {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  margin-bottom: 18px;
+}
+
+.kana-stat {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 14px;
+  border-radius: 16px;
+  border: 1px solid var(--kana-line);
+  background: var(--kana-surface);
+  box-shadow: 0 4px 14px rgba(31, 36, 48, 0.05);
+  cursor: pointer;
+  font: inherit;
+  text-align: left;
+  color: inherit;
+}
+
+.kana-stat.active {
+  border-color: var(--kana-brand);
+  box-shadow: 0 0 0 3px rgba(200, 68, 59, 0.14);
+}
+
+.kana-stat-sample {
+  display: grid;
+  place-items: center;
+  width: 46px;
+  height: 46px;
+  flex: none;
+  border-radius: 12px;
+  background: #f6f3ee;
+  font-size: 26px;
+  font-weight: 700;
+}
+
+.kana-stat-body {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+  flex: 1;
+}
+
+.kana-stat-name {
+  font-weight: 700;
+  font-size: 14px;
+}
+
+.kana-stat-name em {
+  font-style: normal;
+  color: var(--kana-muted);
+  font-weight: 500;
+  margin-left: 4px;
+}
+
+.kana-stat-bar {
+  display: block;
+  height: 7px;
+  border-radius: 999px;
+  background: #eee8dd;
+  overflow: hidden;
+}
+
+.kana-stat-bar > span {
+  display: block;
+  height: 100%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #c8443b, #e07a56);
+  transition: width 0.3s ease;
+}
+
+.kana-stat-count {
+  font-size: 12px;
+  color: var(--kana-muted);
+}
+
+.kana-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 8px;
+}
+
+.kana-tabs,
+.kana-modes {
+  display: flex;
+  gap: 6px;
+  padding: 5px;
+  border-radius: 12px;
+  background: #ece6db;
+}
+
+.kana-tabs button,
+.kana-modes button {
+  border: 0;
+  border-radius: 9px;
+  background: transparent;
+  color: var(--kana-muted);
+  padding: 8px 14px;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.kana-tabs button.active,
+.kana-modes button.active {
+  background: #fff;
+  color: var(--kana-brand);
+  box-shadow: 0 2px 8px rgba(31, 36, 48, 0.08);
+}
+
+.kana-hint {
+  margin: 4px 0 18px;
+  color: var(--kana-muted);
+  font-size: 14px;
+}
+
+.kana-hint span {
+  display: inline-grid;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  margin-right: 6px;
+  border-radius: 8px;
+  background: #fff;
+  border: 1px solid var(--kana-line);
+  font-weight: 700;
+}
+
+.kana-empty {
+  padding: 28px;
+  text-align: center;
+  color: var(--kana-muted);
+  background: var(--kana-surface);
+  border: 1px dashed var(--kana-line);
+  border-radius: 16px;
+}
+
+/* --------------------------------------------------------- flashcards --- */
+.kana-deck {
+  max-width: 620px;
+  margin: 0 auto;
+}
+
+.kana-deck-top {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 10px;
+  font-size: 13px;
+  color: var(--kana-muted);
+}
+
+.kana-deck-counter {
+  font-weight: 700;
+  color: var(--kana-ink);
+}
+
+.kana-deck-group {
+  flex: 1;
+}
+
+.kana-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 330px;
+  padding: 30px 24px;
+  border-radius: 24px;
+  border: 1px solid var(--kana-line);
+  background:
+    radial-gradient(420px 240px at 50% 0%, rgba(200, 68, 59, 0.08), transparent 70%),
+    #fff;
+  box-shadow: 0 18px 40px rgba(31, 36, 48, 0.1);
+  cursor: pointer;
+  text-align: center;
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.kana-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 22px 48px rgba(31, 36, 48, 0.14);
+}
+
+.kana-card.learned {
+  border-color: #b9dfc3;
+  background:
+    radial-gradient(420px 240px at 50% 0%, rgba(46, 125, 50, 0.1), transparent 70%),
+    #fff;
+}
+
+.kana-card-char {
+  font-size: clamp(90px, 20vw, 150px);
+  line-height: 1.05;
+  font-weight: 700;
+  font-family: "Yu Gothic", "Hiragino Kaku Gothic ProN", "Noto Sans JP", "Meiryo", sans-serif;
+  color: var(--kana-ink);
+}
+
+.kana-card-detail {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  font-size: 14px;
+  color: var(--kana-muted);
+}
+
+.kana-card-detail p {
+  margin: 0;
+}
+
+.kana-card-main {
+  font-size: 26px;
+  font-weight: 800;
+  color: var(--kana-brand);
+  letter-spacing: 0.02em;
+}
+
+.kana-card-group {
+  font-size: 13px;
+}
+
+.kana-card-example {
+  margin-top: 6px !important;
+  padding-top: 8px;
+  border-top: 1px dashed var(--kana-line);
+  font-size: 15px;
+  color: var(--kana-ink);
+}
+
+.kana-card-tap {
+  position: absolute;
+  bottom: 14px;
+  font-size: 12px;
+  color: #b0a99c;
+}
+
+.kana-card-badge {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: #2e7d32;
+  color: #fff;
+  font-weight: 800;
+  box-shadow: 0 4px 10px rgba(46, 125, 50, 0.35);
+}
+
+.kana-deck-actions {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px;
+  margin-top: 14px;
+}
+
+.kana-deck-actions .kana-btn {
+  padding: 11px 8px;
+  font-size: 13px;
+}
+
+/* --------------------------------------------------------------- grid --- */
+.kana-grid-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.kana-grid-group h2 {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 10px;
+  margin: 0 0 8px;
+  font-size: 16px;
+  color: var(--kana-accent);
+}
+
+.kana-grid-group h2 span {
+  font-size: 12px;
+  color: var(--kana-muted);
+  font-weight: 600;
+}
+
+.kana-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(82px, 1fr));
+  gap: 8px;
+}
+
+.kana-tile {
+  position: relative;
+  border-radius: 14px;
+  border: 1px solid var(--kana-line);
+  background: #fff;
+  box-shadow: 0 3px 10px rgba(31, 36, 48, 0.05);
+  overflow: hidden;
+  transition: transform 0.12s ease, box-shadow 0.12s ease;
+}
+
+.kana-tile:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 8px 18px rgba(31, 36, 48, 0.1);
+}
+
+.kana-tile.learned {
+  border-color: #b9dfc3;
+  background: #f3faf5;
+}
+
+.kana-tile-char {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1px;
+  width: 100%;
+  padding: 12px 6px 10px;
+  border: 0;
+  background: transparent;
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+}
+
+.kana-tile-char span {
+  font-size: 30px;
+  font-weight: 700;
+  line-height: 1.1;
+  font-family: "Yu Gothic", "Hiragino Kaku Gothic ProN", "Noto Sans JP", "Meiryo", sans-serif;
+}
+
+.kana-tile-char small {
+  font-size: 11px;
+  color: var(--kana-muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 100%;
+}
+
+.kana-tile-check {
+  position: absolute;
+  top: 5px;
+  right: 5px;
+  display: grid;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  border: 1px solid var(--kana-line);
+  background: #fff;
+  color: #b0a99c;
+  font-size: 13px;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.kana-tile.learned .kana-tile-check {
+  background: #2e7d32;
+  border-color: #2e7d32;
+  color: #fff;
+}
+
+/* --------------------------------------------------------------- quiz --- */
+.kana-quiz {
+  max-width: 640px;
+  margin: 0 auto;
+  padding: 22px;
+  border-radius: 22px;
+  border: 1px solid var(--kana-line);
+  background: #fff;
+  box-shadow: 0 14px 34px rgba(31, 36, 48, 0.09);
+}
+
+.kana-quiz-head {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--kana-muted);
+  margin-bottom: 12px;
+}
+
+.kana-quiz-prompt {
+  text-align: center;
+  padding: 6px 0 16px;
+}
+
+.kana-quiz-char {
+  display: block;
+  font-size: clamp(72px, 16vw, 110px);
+  line-height: 1.05;
+  font-weight: 700;
+  font-family: "Yu Gothic", "Hiragino Kaku Gothic ProN", "Noto Sans JP", "Meiryo", sans-serif;
+}
+
+.kana-quiz-prompt p {
+  margin: 6px 0 0;
+  color: var(--kana-muted);
+  font-size: 15px;
+}
+
+.kana-quiz-options {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.kana-option {
+  padding: 14px 12px;
+  border-radius: 13px;
+  border: 1px solid var(--kana-line);
+  background: #fbf9f5;
+  color: var(--kana-ink);
+  font: inherit;
+  font-weight: 700;
+  font-size: 16px;
+  cursor: pointer;
+  transition: transform 0.12s ease, border-color 0.12s ease, background 0.12s ease;
+}
+
+.kana-option:hover:not(:disabled) {
+  transform: translateY(-1px);
+  border-color: var(--kana-accent);
+}
+
+.kana-option:disabled {
+  cursor: default;
+}
+
+.kana-option.correct {
+  background: #e9f5ec;
+  border-color: #2e7d32;
+  color: #1b5e20;
+}
+
+.kana-option.wrong {
+  background: #fff0ef;
+  border-color: var(--kana-brand);
+  color: var(--kana-brand-dark);
+}
+
+.kana-quiz-feedback {
+  margin-top: 14px;
+  padding-top: 12px;
+  border-top: 1px dashed var(--kana-line);
+}
+
+.kana-quiz-feedback p {
+  margin: 0 0 10px;
+  font-weight: 700;
+}
+
+.kana-quiz-feedback .good {
+  color: #2e7d32;
+}
+
+.kana-quiz-feedback .bad {
+  color: var(--kana-brand-dark);
+}
+
+.kana-quiz-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  justify-content: flex-end;
+}
+
+.kana-quiz-done {
+  text-align: center;
+  padding: 34px 24px;
+}
+
+.kana-quiz-stars {
+  font-size: 40px;
+  display: block;
+  margin-bottom: 8px;
+}
+
+.kana-quiz-done h2 {
+  margin: 0 0 6px;
+  font-size: 24px;
+}
+
+.kana-quiz-done p {
+  margin: 0 0 18px;
+  color: var(--kana-muted);
+}
+
+.kana-quiz-done .kana-quiz-actions {
+  justify-content: center;
+}
+
+/* -------------------------------------------------------------- toast --- */
+.kana-toast {
+  position: fixed;
+  left: 50%;
+  bottom: 22px;
+  transform: translateX(-50%);
+  z-index: 10001;
+  padding: 11px 18px;
+  border-radius: 999px;
+  background: #202537;
+  color: #fff;
+  font-weight: 700;
+  font-size: 14px;
+  box-shadow: 0 10px 26px rgba(31, 36, 48, 0.28);
+  animation: kana-toast-in 0.2s ease;
+}
+
+.kana-toast.good {
+  background: #2e7d32;
+}
+
+.kana-toast.bad {
+  background: var(--kana-brand-dark);
+}
+
+@keyframes kana-toast-in {
+  from {
+    opacity: 0;
+    transform: translate(-50%, 8px);
+  }
+  to {
+    opacity: 1;
+    transform: translate(-50%, 0);
+  }
+}
+
+/* ---------------------------------------------------------- responsive --- */
+@media (max-width: 760px) {
+  .kana-hero-inner {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+
+  .kana-hero-score {
+    text-align: left;
+    justify-self: start;
+    display: flex;
+    align-items: baseline;
+    gap: 8px;
+  }
+
+  .kana-hero-score strong {
+    display: inline;
+  }
+
+  .kana-stats {
+    grid-template-columns: 1fr;
+  }
+
+  .kana-toolbar {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .kana-tabs,
+  .kana-modes {
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+
+  .kana-deck-actions {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .kana-grid {
+    grid-template-columns: repeat(auto-fill, minmax(70px, 1fr));
+  }
+
+  .kana-quiz-options {
+    grid-template-columns: 1fr;
+  }
+}

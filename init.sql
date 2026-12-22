@@ -89,5 +89,29 @@ CREATE TABLE IF NOT EXISTS score_events (
     UNIQUE KEY uq_score_user_ref (user_id, kind, ref)
 ) DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
+-- Per-learner progress for Hiragana, Katakana and Kanji study.
+CREATE TABLE IF NOT EXISTS kana_progress (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    user_id INT NOT NULL,
+    item_key VARCHAR(32) COLLATE utf8mb4_bin NOT NULL,
+    learned TINYINT(1) NOT NULL DEFAULT 0,
+    updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+    UNIQUE KEY uq_kana_user_item (user_id, item_key),
+    KEY idx_kana_user (user_id),
+    FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE
+) DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+-- Per-learner progress for the sentence-pattern (grammar) N5-N1 course.
+CREATE TABLE IF NOT EXISTS sentence_progress (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    user_id INT NOT NULL,
+    item_key VARCHAR(32) COLLATE utf8mb4_bin NOT NULL,
+    learned TINYINT(1) NOT NULL DEFAULT 0,
+    updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+    UNIQUE KEY uq_sentence_user_item (user_id, item_key),
+    KEY idx_sentence_user (user_id),
+    FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE
+) DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
 -- Curriculum (25 sessions x 30 words + 1 sentence pattern/session) is seeded by
 -- the backend on startup (backend/app.py -> seed.py -> curriculum.py + curriculum_n5.py).

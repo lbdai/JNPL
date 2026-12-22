@@ -17,7 +17,7 @@ COPY requirements.txt .
 RUN pip install --no-cache-dir -r requirements.txt
 
 # Copy the current directory contents into the container at /app
-COPY app.py curriculum.py curriculum_n5.py seed.py roleplay.py bosses.py auth.py scoring.py ./
+COPY app.py curriculum.py curriculum_n5.py seed.py roleplay.py bosses.py auth.py scoring.py kana.py sentences.py ./
 
 # Expose the port the app runs on
 EXPOSE 5000

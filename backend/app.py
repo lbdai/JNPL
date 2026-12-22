@@ -17,18 +17,22 @@ from auth import (
     verify_password,
 )
 from bosses import BOSSES, BOSS_BY_NUMBER, boss_public, required_correct
+from kana import KANA_INDEX, KANJI_INDEX, item_kind, kana_payload, kanji_payload
 from roleplay import SCENARIOS
+from sentences import SENTENCE_INDEX, sentence_payload
 from scoring import (
     BOSS_FIRST_WIN_BONUS,
     BOSS_POINTS_PER_CORRECT,
     BOSS_THREE_STAR_BONUS,
     BOSS_WIN_BONUS,
     GAME_DAILY_CAP,
+    KANA_POINTS,
     QUIZ_FIRST_BONUS,
     QUIZ_PERFECT_BONUS,
     QUIZ_POINTS_PER_CORRECT,
     ROLEPLAY_BASE,
     ROLEPLAY_FIRST_CLEAR_BONUS,
+    SENTENCE_POINTS,
     VOCAB_POINTS,
     award,
     boss_stars,
@@ -203,6 +207,191 @@ def auth_logout():
             cur.close()
             conn.close()
     return jsonify({"status": "logged_out"})
+
+
+# ----------------------------------------------------------- kana & kanji ---
+@app.route("/api/kana", methods=["GET"])
+def get_kana():
+    """Hiragana and Katakana charts (46 basic + 25 dakuten characters each)."""
+    return jsonify(kana_payload())
+
+
+@app.route("/api/kanji", methods=["GET"])
+def get_kanji():
+    """100 beginner kanji grouped into 10 themed sets."""
+    return jsonify(kanji_payload())
+
+
+@app.route("/api/kana/progress", methods=["GET"])
+def get_kana_progress():
+    user_id = g.user["id"]
+    conn = get_db()
+    try:
+        cur = conn.cursor()
+        cur.execute(
+            "SELECT item_key FROM kana_progress WHERE user_id = %s AND learned = 1 "
+            "ORDER BY item_key",
+            (user_id,),
+        )
+        return jsonify({"learned": [row[0] for row in cur.fetchall()]})
+    finally:
+        cur.close()
+        conn.close()
+
+
+@app.route("/api/kana/progress", methods=["POST"])
+def update_kana_progress():
+    data = request.get_json(silent=True) or {}
+    key = str(data.get("key") or "").strip()
+    if not key or key not in KANA_INDEX and key not in KANJI_INDEX:
+        return jsonify({"error": "Chữ này không có trong bảng học."}), 404
+    learned = bool(data.get("learned", True))
+    user_id = g.user["id"]
+    kind = item_kind(key)
+    if kind == "kanji":
+        item = KANJI_INDEX[key]
+        label = f"Nhớ Kanji {item['char']} ({item['meaning']})"
+    else:
+        item = KANA_INDEX[key]
+        label = f"Nhớ chữ {item['char']} ({item['romaji']})"
+
+    conn = get_db()
+    try:
+        cur = conn.cursor()
+        cur.execute(
+            "INSERT INTO kana_progress (user_id, item_key, learned) "
+            "VALUES (%s, %s, %s) "
+            "ON DUPLICATE KEY UPDATE learned = VALUES(learned)",
+            (user_id, key, 1 if learned else 0),
+        )
+        conn.commit()
+        awarded = 0
+        if learned:
+            # Hex keeps the ref unique in score_events' accent-insensitive
+            # collation (otherwise は and ば would collide and lose points).
+            ref = "kana:" + key.encode("utf-8").hex()
+            awarded = award(
+                conn,
+                cur,
+                user_id,
+                "kana",
+                KANA_POINTS,
+                label,
+                ref=ref,
+                meta=f"kind:{kind}",
+            )
+        total_pts = total_points(cur, user_id)
+        return jsonify(
+            {
+                "status": "updated",
+                "key": key,
+                "learned": learned,
+                "points_awarded": awarded,
+                "total_points": total_pts,
+                "level": level_progress(total_pts),
+            }
+        )
+    finally:
+        cur.close()
+        conn.close()
+
+
+# ------------------------------------------------- sentence patterns (N5-N1) -
+@app.route("/api/sentences", methods=["GET"])
+def get_sentences():
+    """100 sentence patterns grouped by JLPT level N5-N1 (20 per level)."""
+    user_id = g.user["id"]
+    payload = sentence_payload()
+    conn = get_db()
+    try:
+        cur = conn.cursor()
+        cur.execute(
+            "SELECT item_key FROM sentence_progress WHERE user_id = %s AND learned = 1 "
+            "ORDER BY item_key",
+            (user_id,),
+        )
+        learned = [row[0] for row in cur.fetchall()]
+    finally:
+        cur.close()
+        conn.close()
+
+    learned_set = set(learned)
+    for level in payload["levels"]:
+        level["learned"] = 0
+        for group in level["groups"]:
+            group["learned"] = 0
+            for item in group["items"]:
+                item["learned"] = item["key"] in learned_set
+                if item["learned"]:
+                    group["learned"] += 1
+                    level["learned"] += 1
+    payload["learned"] = learned
+    return jsonify(payload)
+
+
+@app.route("/api/sentences/progress", methods=["GET"])
+def get_sentence_progress():
+    user_id = g.user["id"]
+    conn = get_db()
+    try:
+        cur = conn.cursor()
+        cur.execute(
+            "SELECT item_key FROM sentence_progress WHERE user_id = %s AND learned = 1 "
+            "ORDER BY item_key",
+            (user_id,),
+        )
+        return jsonify({"learned": [row[0] for row in cur.fetchall()]})
+    finally:
+        cur.close()
+        conn.close()
+
+
+@app.route("/api/sentences/progress", methods=["POST"])
+def update_sentence_progress():
+    data = request.get_json(silent=True) or {}
+    key = str(data.get("key") or "").strip()
+    item = SENTENCE_INDEX.get(key)
+    if not item:
+        return jsonify({"error": "Mẫu câu này không có trong chương trình học."}), 404
+    learned = bool(data.get("learned", True))
+    user_id = g.user["id"]
+
+    conn = get_db()
+    try:
+        cur = conn.cursor()
+        cur.execute(
+            "INSERT INTO sentence_progress (user_id, item_key, learned) "
+            "VALUES (%s, %s, %s) "
+            "ON DUPLICATE KEY UPDATE learned = VALUES(learned)",
+            (user_id, key, 1 if learned else 0),
+        )
+        conn.commit()
+        awarded = 0
+        if learned:
+            awarded = award(
+                conn,
+                cur,
+                user_id,
+                "sentence",
+                SENTENCE_POINTS,
+                f"Nhớ mẫu câu {item['pattern']} ({item['meaning']})",
+                ref=f"sentence:{key}",
+                meta=f"level:{item['level']}",
+            )
+        total_pts = total_points(cur, user_id)
+        return jsonify(
+            {
+                "status": "updated",
+                "key": key,
+                "learned": learned,
+                "points_awarded": awarded,
+                "total_points": total_pts,
+                "level": level_progress(total_pts),
+            }
+        )
+    finally:
+        cur.close()
+        conn.close()
 
 
 # ---------------------------------------------------------------- roadmap ---
