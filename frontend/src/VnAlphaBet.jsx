@@ -39,12 +39,12 @@ const RAW_LETTERS = [
   { id: "g", upper: "G", lower: "g", sound: "gờ", word: "Gà", emoji: "🐔", sentence: "Chú gà trống gáy ò ó o sáng sớm.", deco: ["🥚", "🐣", "🌾"] },
   { id: "h", upper: "H", lower: "h", sound: "hờ", word: "Hoa", emoji: "🌸", sentence: "Bông hoa hồng thơm ngát trong vườn.", deco: ["🌺", "🦋", "🌷"] },
   { id: "i", upper: "I", lower: "i", sound: "i", word: "In ảnh", emoji: "🖼️", sentence: "Bé in ảnh gia đình thật đẹp.", deco: ["📸", "🎨", "💖"] },
-  { id: "k", upper: "K", lower: "k", sound: "ca", word: "Kẹo", emoji: "🍬", sentence: "Viên kẹo ngọt ngào đủ màu sắc.", deco: ["🍭", "🍫", "🌈"] },
+  { id: "k", upper: "K", lower: "k", sound: "cờ", word: "Kẹo", spokenWord: "viên kẹo", emoji: "🍬", sentence: "Viên kẹo ngọt ngào đủ màu sắc.", deco: ["🍭", "🍫", "🌈"] },
   { id: "l", upper: "L", lower: "l", sound: "lờ", word: "Lá", emoji: "🍃", sentence: "Chiếc lá xanh rung rinh trong gió.", deco: ["🌳", "🍀", "🌬️"] },
   { id: "m", upper: "M", lower: "m", sound: "mờ", word: "Mèo", emoji: "🐱", sentence: "Chú mèo con kêu meo meo đáng yêu.", deco: ["🧶", "🐾", "🐟"] },
   { id: "n", upper: "N", lower: "n", sound: "nờ", word: "Nắng", emoji: "☀️", sentence: "Ông mặt trời nắng vàng rực rỡ.", deco: ["🌻", "😎", "🌈"] },
   { id: "o", upper: "O", lower: "o", sound: "o", word: "Ong", emoji: "🐝", sentence: "Chú ong chăm chỉ hút mật hoa.", deco: ["🌼", "🍯", "🌺"] },
-  { id: "ô", upper: "Ô", lower: "ô", sound: "ô", word: "Ô tô", emoji: "🚗", sentence: "Chiếc ô tô chạy vroom vroom trên đường.", deco: ["🛣️", "🚦", "💨"] },
+  { id: "ô", upper: "Ô", lower: "ô", sound: "ô", word: "Ô tô", emoji: "🚗", sentence: "Chiếc ô tô chạy vù vù trên đường.", deco: ["🛣️", "🚦", "💨"] },
   { id: "ơ", upper: "Ơ", lower: "ơ", sound: "ơ", word: "Ơi", emoji: "👋", sentence: "Ơi bạn ơi, lại đây chơi cùng mình!", deco: ["🌟", "🎈", "😄"] },
   { id: "p", upper: "P", lower: "p", sound: "pờ", word: "Pin", emoji: "🔋", sentence: "Viên pin nhỏ giúp đồ chơi chạy vui.", deco: ["🔌", "⚡", "🤖"] },
   { id: "q", upper: "Q", lower: "q", sound: "quờ", word: "Quả táo", emoji: "🍎", sentence: "Quả táo đỏ giòn ngọt bé thích lắm!", deco: ["🌳", "🧺", "😋"] },
@@ -55,7 +55,7 @@ const RAW_LETTERS = [
   { id: "ư", upper: "Ư", lower: "ư", sound: "ư", word: "Ước mơ", emoji: "🌟", sentence: "Bé có ước mơ bay lên bầu trời!", deco: ["☁️", "🚀", "✨"] },
   { id: "v", upper: "V", lower: "v", sound: "vờ", word: "Voi", emoji: "🐘", sentence: "Chú voi con vẫy tai chào các bạn.", deco: ["🌴", "💦", "🎪"] },
   { id: "x", upper: "X", lower: "x", sound: "xờ", word: "Xe đạp", emoji: "🚲", sentence: "Bé đạp xe đạp quanh công viên.", deco: ["🛞", "🌳", "☀️"] },
-  { id: "y", upper: "Y", lower: "y", sound: "y", word: "Y tá", emoji: "👩‍⚕️", sentence: "Cô y tá chăm sóc bệnh nhân thật dịu dàng.", deco: ["🏥", "💗", "🩺"] },
+  { id: "y", upper: "Y", lower: "y", sound: "y", spokenSound: "i dài", word: "Y tá", spokenWord: "i tá", emoji: "👩‍⚕️", sentence: "Cô y tá chăm sóc bệnh nhân thật dịu dàng.", deco: ["🏥", "💗", "🩺"] },
 ];
 
 const LETTERS = RAW_LETTERS.map((item, index) => ({
@@ -184,6 +184,28 @@ const sfx = {
     ]),
 };
 
+const AUDIO_BASE = "/audio/vn";
+
+function speechSound(letter) {
+  return letter.spokenSound || letter.sound;
+}
+
+function speechWord(letter) {
+  return letter.spokenWord || letter.word;
+}
+
+function soundClip(letter) {
+  return { src: `${AUDIO_BASE}/letters/${letter.id}.mp3`, text: speechSound(letter) };
+}
+
+function wordClip(letter) {
+  return { src: `${AUDIO_BASE}/words/${letter.id}.mp3`, text: speechWord(letter) };
+}
+
+function sentenceClip(letter) {
+  return { src: `${AUDIO_BASE}/sentences/${letter.id}.mp3`, text: letter.sentence };
+}
+
 function pickVietnameseVoice() {
   if (typeof window === "undefined" || !("speechSynthesis" in window)) return null;
   const voices = window.speechSynthesis.getVoices?.() || [];
@@ -194,20 +216,157 @@ function pickVietnameseVoice() {
   );
 }
 
-function speakVietnamese(text, { rate = 0.82, pitch = 1.08 } = {}) {
-  if (!text || typeof window === "undefined" || !("speechSynthesis" in window)) return;
+let speechTimer = null;
+let speechRun = 0;
+let speechAudio = null;
+
+function stopVietnameseSpeech() {
+  speechRun += 1;
+  if (speechTimer) {
+    clearTimeout(speechTimer);
+    speechTimer = null;
+  }
+  if (speechAudio) {
+    const audio = speechAudio;
+    speechAudio = null;
+    try {
+      audio.onended = null;
+      audio.onerror = null;
+      audio.onloadedmetadata = null;
+      audio.pause();
+      audio.removeAttribute?.("src");
+      audio.load?.();
+    } catch {
+      /* Ignore audio cleanup errors. */
+    }
+  }
   try {
-    window.speechSynthesis.cancel();
-    const utterance = new SpeechSynthesisUtterance(text);
-    utterance.lang = "vi-VN";
-    const voice = pickVietnameseVoice();
-    if (voice) utterance.voice = voice;
-    utterance.rate = rate;
-    utterance.pitch = pitch;
-    window.speechSynthesis.speak(utterance);
+    if (typeof window !== "undefined" && "speechSynthesis" in window) {
+      window.speechSynthesis.cancel();
+    }
   } catch {
     /* Speech is a bonus; ignore browsers without support. */
   }
+}
+
+function speakVietnamese(input, { rate = 0.8, pitch = 1.08, gap = 900 } = {}) {
+  if (typeof window === "undefined") return;
+  const parts = (Array.isArray(input) ? input : [input]).filter(Boolean);
+  if (!parts.length) return;
+
+  const synth = "speechSynthesis" in window ? window.speechSynthesis : null;
+  const canPlayAudio = typeof Audio !== "undefined";
+  if (!synth && !canPlayAudio) return;
+
+  stopVietnameseSpeech();
+  const run = speechRun;
+
+  const finishPart = (index) => {
+    if (run !== speechRun) return;
+    if (speechTimer) {
+      clearTimeout(speechTimer);
+      speechTimer = null;
+    }
+    if (index + 1 >= parts.length) return;
+    speechTimer = setTimeout(() => {
+      speechTimer = null;
+      speakPart(index + 1);
+    }, gap);
+  };
+
+  const speakWithSynth = (text, onDone) => {
+    if (!synth || !text) {
+      onDone();
+      return;
+    }
+    try {
+      const utterance = new SpeechSynthesisUtterance(text);
+      utterance.lang = "vi-VN";
+      const voice = pickVietnameseVoice();
+      if (voice) utterance.voice = voice;
+      utterance.rate = rate;
+      utterance.pitch = pitch;
+      let done = false;
+      const complete = () => {
+        if (done) return;
+        done = true;
+        onDone();
+      };
+      utterance.onend = complete;
+      utterance.onerror = complete;
+      // Fallback when a browser does not fire onend reliably.
+      speechTimer = setTimeout(complete, 1200 + text.length * 180);
+      synth.speak(utterance);
+    } catch {
+      onDone();
+    }
+  };
+
+  const speakPart = (index) => {
+    if (run !== speechRun || index >= parts.length) return;
+    const part = parts[index];
+    const isAudioPart = part && typeof part === "object" && part.src;
+
+    if (isAudioPart && canPlayAudio) {
+      let handled = false;
+      const clearTimer = () => {
+        if (speechTimer) {
+          clearTimeout(speechTimer);
+          speechTimer = null;
+        }
+      };
+      const fallback = () => {
+        if (handled || run !== speechRun) return;
+        handled = true;
+        clearTimer();
+        speechAudio = null;
+        if (part.text && synth) speakWithSynth(part.text, () => finishPart(index));
+        else finishPart(index);
+      };
+      const complete = () => {
+        if (handled || run !== speechRun) return;
+        handled = true;
+        clearTimer();
+        speechAudio = null;
+        finishPart(index);
+      };
+      try {
+        const audio = new Audio(part.src);
+        speechAudio = audio;
+        audio.preload = "auto";
+        audio.onended = complete;
+        audio.onerror = fallback;
+        audio.onloadedmetadata = () => {
+          if (handled || run !== speechRun) return;
+          const duration = Number.isFinite(audio.duration) && audio.duration > 0 ? audio.duration : 6;
+          if (speechTimer) clearTimeout(speechTimer);
+          speechTimer = setTimeout(complete, duration * 1000 + 1500);
+        };
+        const playResult = audio.play();
+        if (playResult && typeof playResult.catch === "function") {
+          playResult.catch(fallback);
+        }
+      } catch {
+        fallback();
+      }
+      return;
+    }
+
+    if (isAudioPart) {
+      if (part.text && synth) speakWithSynth(part.text, () => finishPart(index));
+      else finishPart(index);
+      return;
+    }
+
+    if (typeof part === "string") {
+      speakWithSynth(part, () => finishPart(index));
+      return;
+    }
+
+    finishPart(index);
+  };
+
+  speakPart(0);
 }
 
 async function apiFetch(path, options = {}) {
@@ -303,7 +462,7 @@ function FlipCard({ card, flipped, onFlip, learned, onToggleLearned, soundOn, on
               type="button"
               className="vna-mini-btn"
               onClick={() => {
-                if (soundOn) onSpeak(`${card.upper}. ${card.word}`);
+                if (soundOn) onSpeak([soundClip(card), wordClip(card)]);
               }}
             >
               🔊 Nghe
@@ -331,7 +490,7 @@ function FlipCard({ card, flipped, onFlip, learned, onToggleLearned, soundOn, on
               type="button"
               className="vna-mini-btn"
               onClick={() => {
-                if (soundOn) onSpeak(card.sentence);
+                if (soundOn) onSpeak(sentenceClip(card));
               }}
             >
               🔊 Đọc câu
@@ -340,7 +499,7 @@ function FlipCard({ card, flipped, onFlip, learned, onToggleLearned, soundOn, on
               type="button"
               className="vna-mini-btn"
               onClick={() => {
-                if (soundOn) onSpeak(card.word);
+                if (soundOn) onSpeak(wordClip(card));
                 if (onBurst) onBurst();
                 if (onSpeak && soundOn) sfx.pop();
               }}
@@ -499,7 +658,7 @@ function TracePad({ letter, onFinish, onSpeak, soundOn }) {
           onClick={() => {
             if (soundOn) {
               sfx.tap();
-              onSpeak(`Chữ ${letter.upper}. ${letter.word}`);
+              onSpeak([soundClip(letter), wordClip(letter)]);
             }
           }}
         >
@@ -584,7 +743,7 @@ export default function VnAlphaBet() {
     return () => {
       document.title = "JPNL – Bé học tiếng Nhật N5";
       clearTimeout(advanceTimer.current);
-      if ("speechSynthesis" in window) window.speechSynthesis.cancel();
+      stopVietnameseSpeech();
     };
   }, []);
 
@@ -630,19 +789,19 @@ export default function VnAlphaBet() {
   /* ----------------------------------------------------------- auto speech -- */
   useEffect(() => {
     if (!selected || !soundOn) return undefined;
-    const timer = setTimeout(() => speakVietnamese(`${selected.upper}. ${selected.word}`), 200);
+    const timer = setTimeout(() => speakVietnamese([soundClip(selected), wordClip(selected)]), 200);
     return () => clearTimeout(timer);
   }, [selectedId, soundOn]); // eslint-disable-line react-hooks/exhaustive-deps
 
   useEffect(() => {
     if (mode !== "cards" || !soundOn) return undefined;
-    const timer = setTimeout(() => speakVietnamese(`${card.upper}. ${card.word}`), 320);
+    const timer = setTimeout(() => speakVietnamese([soundClip(card), wordClip(card)]), 320);
     return () => clearTimeout(timer);
   }, [mode, cardIndex, soundOn]); // eslint-disable-line react-hooks/exhaustive-deps
 
   useEffect(() => {
     if (mode !== "trace" || !soundOn) return undefined;
-    const timer = setTimeout(() => speakVietnamese(`Tập viết chữ ${traceLetter.upper}`), 320);
+    const timer = setTimeout(() => speakVietnamese(`Tập viết chữ ${speechSound(traceLetter)}`), 320);
     return () => clearTimeout(timer);
   }, [mode, traceIndex, soundOn]); // eslint-disable-line react-hooks/exhaustive-deps
 
@@ -650,22 +809,18 @@ export default function VnAlphaBet() {
     if (mode !== "quiz" || quizPhase !== "playing" || !soundOn || !question) return undefined;
     if (question.type === "picture") return undefined;
     const timer = setTimeout(() => {
-      if (question.type === "listen") speakVietnamese(question.item.word);
-      else if (question.type === "case") speakVietnamese(question.item.lower);
+      if (question.type === "listen") speakVietnamese(wordClip(question.item));
+      else if (question.type === "case") speakVietnamese(soundClip(question.item));
     }, 480);
     return () => clearTimeout(timer);
   }, [mode, quizPhase, qIndex, questions, soundOn]); // eslint-disable-line react-hooks/exhaustive-deps
 
   /* ------------------------------------------------------------- handlers -- */
   const toggleSound = () => {
-    setProgress((prev) => {
-      const next = !prev.soundOn;
-      if (!next && typeof window !== "undefined" && "speechSynthesis" in window) {
-        window.speechSynthesis.cancel();
-      }
-      if (next) sfx.tap();
-      return { ...prev, soundOn: next };
-    });
+    const next = !progress.soundOn;
+    if (!next) stopVietnameseSpeech();
+    setProgress((prev) => ({ ...prev, soundOn: !prev.soundOn }));
+    if (next) sfx.tap();
   };
 
   const openLetter = (id) => {
@@ -827,8 +982,8 @@ export default function VnAlphaBet() {
   const repeatQuestionAudio = () => {
     if (!question || !soundOn) return;
     sfx.tap();
-    if (question.type === "case") speakVietnamese(question.item.lower);
-    else speakVietnamese(question.item.word);
+    if (question.type === "case") speakVietnamese(soundClip(question.item));
+    else speakVietnamese(wordClip(question.item));
   };
 
   /* -------------------------------------------------------------- render --- */
@@ -1273,7 +1428,7 @@ export default function VnAlphaBet() {
                     setPopKey((value) => value + 1);
                     if (soundOn) {
                       sfx.tap();
-                      speakVietnamese(selected.upper);
+                      speakVietnamese(soundClip(selected));
                     }
                   }}
                 >
@@ -1287,7 +1442,7 @@ export default function VnAlphaBet() {
                     onClick={() => {
                       if (soundOn) {
                         sfx.tap();
-                        speakVietnamese(selected.upper);
+                        speakVietnamese(soundClip(selected));
                       }
                     }}
                   >
@@ -1299,7 +1454,7 @@ export default function VnAlphaBet() {
                     onClick={() => {
                       if (soundOn) {
                         sfx.tap();
-                        speakVietnamese(selected.word);
+                        speakVietnamese(wordClip(selected));
                       }
                     }}
                   >
@@ -1339,7 +1494,7 @@ export default function VnAlphaBet() {
                       setPopKey((value) => value + 1);
                       if (soundOn) {
                         sfx.pop();
-                        speakVietnamese(selected.word);
+                        speakVietnamese(wordClip(selected));
                       }
                     }}
                   >
