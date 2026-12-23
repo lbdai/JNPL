@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useMemo, useState } from "react";
+import KanaWriting from "./KanaWriting.jsx";
 
 const TOKEN_KEY = "jpnl_token";
 const API = "/api";
@@ -12,6 +13,7 @@ const TABS = [
 const MODES = [
   { id: "cards", label: "Thẻ học", emoji: "🃏" },
   { id: "grid", label: "Bảng chữ", emoji: "🔤" },
+  { id: "write", label: "Luyện viết", emoji: "✍️" },
   { id: "quiz", label: "Luyện tập", emoji: "🎯" },
 ];
 
@@ -287,8 +289,8 @@ export default function KanaKanji() {
             <div>
               <h1>Học bảng chữ cái &amp; Kanji</h1>
               <p>
-                Hiragana · Katakana · 100 chữ Kanji N5 — nghe, nhìn và đánh dấu chữ
-                bé đã nhớ.
+                Hiragana · Katakana · 100 chữ Kanji N5 — nghe, nhìn, luyện viết và
+                đánh dấu chữ bé đã nhớ.
               </p>
             </div>
           </div>
@@ -379,6 +381,16 @@ export default function KanaKanji() {
             tab={tab}
             learned={learned}
             onToggle={toggleLearned}
+          />
+        )}
+        {mode === "write" && (
+          <KanaWriting
+            key={tab}
+            items={items}
+            tab={tab}
+            learned={learned}
+            onToggle={toggleLearned}
+            onToast={setToast}
           />
         )}
         {mode === "quiz" && (

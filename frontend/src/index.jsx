@@ -2,8 +2,11 @@ import { StrictMode } from "react";
 import { createRoot } from "react-dom/client";
 import KanaKanji from "./KanaKanji.jsx";
 import Sentences from "./Sentences.jsx";
+import VnAlphaBet from "./VnAlphaBet.jsx";
 import "./kana.css";
+import "./kanaWriting.css";
 import "./sentences.css";
+import "./vnAlphaBet.css";
 
 const API = "/api";
 const TOKEN_KEY = "jpnl_token";
@@ -65,7 +68,7 @@ function addAuthStyles() {
     .jpnl-auth-error{margin:14px 0;padding:11px 13px;border-radius:10px;background:#fff0ef;color:#a5342d;font-size:14px;line-height:1.5}.jpnl-auth-submit{width:100%;margin-top:8px;padding:13px;border:0;border-radius:11px;background:#c8443b;color:#fff;font:inherit;font-weight:800;cursor:pointer}.jpnl-auth-submit:disabled{opacity:.65;cursor:wait}
     .jpnl-auth-footer{margin:18px 0 0;text-align:center;color:#6f7480;font-size:14px}.jpnl-auth-footer button{border:0;background:none;color:#a5342d;font:inherit;font-weight:700;text-decoration:underline;cursor:pointer}
     .jpnl-auth-loading{min-height:100vh;display:grid;place-items:center;color:#6f7480;font:16px system-ui,sans-serif}
-    .jpnl-session-controls{position:fixed;top:12px;right:12px;z-index:10000;display:flex;align-items:center;gap:10px;padding:8px 10px 8px 14px;border:1px solid #e7e1d6;border-radius:999px;background:#fff;box-shadow:0 4px 14px #1f24301c;color:#1f2430;font:13px system-ui,sans-serif}
+    .jpnl-session-controls{position:fixed;top:12px;right:12px;z-index:10000;display:flex;align-items:center;justify-content:flex-end;flex-wrap:wrap;max-width:calc(100vw - 24px);gap:10px;padding:8px 10px 8px 14px;border:1px solid #e7e1d6;border-radius:999px;background:#fff;box-shadow:0 4px 14px #1f24301c;color:#1f2430;font:13px system-ui,sans-serif}
     .jpnl-session-controls button{border:0;border-radius:999px;padding:7px 11px;background:#c8443b;color:#fff;font:inherit;font-weight:700;cursor:pointer}
     .jpnl-session-controls button:disabled{opacity:.65;cursor:wait}
     .jpnl-session-link{padding:7px 11px;border-radius:999px;background:#2f5d62;color:#fff;font-weight:700;text-decoration:none;white-space:nowrap}
@@ -156,6 +159,10 @@ function showSessionControls(user) {
   kanaLink.className = "jpnl-session-link";
   kanaLink.href = "/kana";
   kanaLink.textContent = "🔤 Kana & Kanji";
+  const vnLink = document.createElement("a");
+  vnLink.className = "jpnl-session-link";
+  vnLink.href = "/vn-alpha-bet";
+  vnLink.textContent = "🇻🇳 Chữ cái tiếng Việt";
   const label = document.createElement("span");
   label.textContent = `Xin chào, ${name}`;
   const logout = document.createElement("button");
@@ -180,7 +187,7 @@ function showSessionControls(user) {
       window.location.reload();
     }
   });
-  controls.append(sentenceLink, kanaLink, label, logout);
+  controls.append(sentenceLink, kanaLink, vnLink, label, logout);
   document.body.appendChild(controls);
 }
 
@@ -230,7 +237,13 @@ async function initialize() {
 }
 
 const currentPath = window.location.pathname.replace(/\/+$/, "") || "/";
-if (currentPath === "/kana" || currentPath.startsWith("/kana/")) {
+if (currentPath === "/vn-alpha-bet" || currentPath.startsWith("/vn-alpha-bet/")) {
+  createRoot(root).render(
+    <StrictMode>
+      <VnAlphaBet />
+    </StrictMode>
+  );
+} else if (currentPath === "/kana" || currentPath.startsWith("/kana/")) {
   createRoot(root).render(
     <StrictMode>
       <KanaKanji />
