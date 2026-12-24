@@ -6,6 +6,7 @@ Run directly to (re)seed the database:
     python backend/seed.py
 """
 
+import json
 import os
 import sys
 
@@ -120,7 +121,66 @@ def ensure_schema(conn):
         """
     )
 
-    # Per-learner progress for the sentence-pattern (grammar) N5-N1 screen.
+    # Sentence-pattern (grammar) curriculum stored in DB for direct management.
+    cur.execute(
+        """
+        CREATE TABLE IF NOT EXISTS sentence_levels (
+            id VARCHAR(10) PRIMARY KEY,
+            label VARCHAR(20) NOT NULL,
+            name VARCHAR(100) NOT NULL,
+            jp VARCHAR(100) NOT NULL,
+            emoji VARCHAR(16) NOT NULL,
+            exam VARCHAR(50) NOT NULL,
+            description TEXT NOT NULL,
+            exam_note TEXT NOT NULL,
+            position INT NOT NULL DEFAULT 0,
+            KEY idx_sentence_levels_position (position)
+        ) DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci
+        """
+    )
+
+    cur.execute(
+        """
+        CREATE TABLE IF NOT EXISTS sentence_groups (
+            id VARCHAR(20) PRIMARY KEY,
+            level_id VARCHAR(10) NOT NULL,
+            title VARCHAR(150) NOT NULL,
+            emoji VARCHAR(16) NOT NULL,
+            tip TEXT NOT NULL,
+            position INT NOT NULL DEFAULT 0,
+            KEY idx_sentence_groups_level (level_id, position),
+            CONSTRAINT fk_sentence_groups_level
+                FOREIGN KEY (level_id) REFERENCES sentence_levels(id) ON DELETE CASCADE
+        ) DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci
+        """
+    )
+
+    cur.execute(
+        """
+        CREATE TABLE IF NOT EXISTS sentence_patterns (
+            id INT AUTO_INCREMENT PRIMARY KEY,
+            item_key VARCHAR(32) COLLATE utf8mb4_bin NOT NULL,
+            level_id VARCHAR(10) NOT NULL,
+            group_id VARCHAR(20) NOT NULL,
+            position INT NOT NULL DEFAULT 0,
+            pattern VARCHAR(150) NOT NULL,
+            meaning VARCHAR(255) NOT NULL,
+            formation VARCHAR(255) NOT NULL,
+            usage_note TEXT NOT NULL,
+            example_jp VARCHAR(500) NOT NULL,
+            example_reading VARCHAR(500) NOT NULL,
+            example_meaning VARCHAR(500) NOT NULL,
+            UNIQUE KEY uq_sentence_item_key (item_key),
+            KEY idx_sentence_patterns_level (level_id, position),
+            KEY idx_sentence_patterns_group (group_id, position),
+            CONSTRAINT fk_sentence_patterns_level
+                FOREIGN KEY (level_id) REFERENCES sentence_levels(id) ON DELETE CASCADE,
+            CONSTRAINT fk_sentence_patterns_group
+                FOREIGN KEY (group_id) REFERENCES sentence_groups(id) ON DELETE CASCADE
+        ) DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci
+        """
+    )
+
     cur.execute(
         """
         CREATE TABLE IF NOT EXISTS sentence_progress (
@@ -306,8 +366,116 @@ def seed_vocab(conn):
     return inserted
 
 
+def seed_sentences(conn):
+    """Bootstrap sentence levels/groups/patterns only when the tables are empty.
+
+    After the first import the database is the source of truth: edits made
+    directly in ``sentence_levels`` / ``sentence_groups`` / ``sentence_patterns``
+    are preserved on later restarts.
+    """
+    cur = conn.cursor()
+    cur.execute("SELECT COUNT(*) FROM sentence_patterns")
+    if cur.fetchone()[0] > 0:
+        cur.close()
+        return 0
+    seed_path = os.path.join(
+        os.path.dirname(os.path.abspath(__file__)), "sentence_seed.json"
+    )
+    with open(seed_path, encoding="utf-8") as f:
+        data = json.load(f)
+    inserted = 0
+    for level in data.get("levels", []):
+        cur.execute(
+            """
+            INSERT INTO sentence_levels
+                (id, label, name, jp, emoji, exam, description, exam_note, position)
+            VALUES (%s, %s, %s, %s, %s, %s, %s, %s, %s)
+            ON DUPLICATE KEY UPDATE
+                label = VALUES(label),
+                name = VALUES(name),
+                jp = VALUES(jp),
+                emoji = VALUES(emoji),
+                exam = VALUES(exam),
+                description = VALUES(description),
+                exam_note = VALUES(exam_note),
+                position = VALUES(position)
+            """,
+            (
+                level["id"],
+                level["label"],
+                level["name"],
+                level["jp"],
+                level["emoji"],
+                level["exam"],
+                level["description"],
+                level["exam_note"],
+                level["position"],
+            ),
+        )
+        for group in level.get("groups", []):
+            cur.execute(
+                """
+                INSERT INTO sentence_groups
+                    (id, level_id, title, emoji, tip, position)
+                VALUES (%s, %s, %s, %s, %s, %s)
+                ON DUPLICATE KEY UPDATE
+                    level_id = VALUES(level_id),
+                    title = VALUES(title),
+                    emoji = VALUES(emoji),
+                    tip = VALUES(tip),
+                    position = VALUES(position)
+                """,
+                (
+                    group["id"],
+                    level["id"],
+                    group["title"],
+                    group["emoji"],
+                    group["tip"],
+                    group["position"],
+                ),
+            )
+            for item in group.get("items", []):
+                cur.execute(
+                    """
+                    INSERT INTO sentence_patterns
+                        (item_key, level_id, group_id, position, pattern, meaning,
+                         formation, usage_note, example_jp, example_reading, example_meaning)
+                    VALUES (%s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s)
+                    ON DUPLICATE KEY UPDATE
+                        level_id = VALUES(level_id),
+                        group_id = VALUES(group_id),
+                        position = VALUES(position),
+                        pattern = VALUES(pattern),
+                        meaning = VALUES(meaning),
+                        formation = VALUES(formation),
+                        usage_note = VALUES(usage_note),
+                        example_jp = VALUES(example_jp),
+                        example_reading = VALUES(example_reading),
+                        example_meaning = VALUES(example_meaning)
+                    """,
+                    (
+                        item["key"],
+                        level["id"],
+                        group["id"],
+                        item["position"],
+                        item["pattern"],
+                        item["meaning"],
+                        item["formation"],
+                        item["usage"],
+                        item["example_jp"],
+                        item["example_reading"],
+                        item["example_meaning"],
+                    ),
+                )
+                inserted += 1
+    conn.commit()
+    cur.close()
+    return inserted
+
+
 def seed_curriculum(conn):
     seed_lessons(conn)
+    seed_sentences(conn)
     return seed_vocab(conn)
 
 

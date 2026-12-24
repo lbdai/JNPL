@@ -1,0 +1,2719 @@
+{
+  "levels": [
+    {
+      "id": "n5",
+      "position": 1,
+      "label": "N5",
+      "name": "Sơ cấp 1",
+      "jp": "初級",
+      "emoji": "🌱",
+      "exam": "JLPT N5",
+      "description": "Nền tảng câu tiếng Nhật: giới thiệu, trợ từ, thể lịch sự, tính từ và mẫu câu giao tiếp.",
+      "exam_note": "Trọng tâm phần Ngữ pháp – Đọc hiểu N5: câu danh từ, trợ từ cơ bản, thể ます/て, tính từ, tồn tại và lời mời.",
+      "groups": [
+        {
+          "id": "n5-g1",
+          "position": 1,
+          "title": "Câu danh từ & giới thiệu",
+          "emoji": "👋",
+          "tip": "Nắm chắc は, です và cách tạo câu hỏi/phủ định trước khi học cấu trúc khác.",
+          "items": [
+            {
+              "key": "n5:01",
+              "position": 1,
+              "pattern": "〜は〜です",
+              "meaning": "A là B",
+              "formation": "N1 は N2 です",
+              "usage": "は đánh dấu chủ đề, đứng sau danh từ/cụm danh từ; です đặt cuối câu để tạo giọng lịch sự.",
+              "example_jp": "わたしはがくせいです。",
+              "example_reading": "Watashi wa gakusei desu.",
+              "example_meaning": "Tôi là học sinh."
+            },
+            {
+              "key": "n5:02",
+              "position": 2,
+              "pattern": "〜は〜じゃありません",
+              "meaning": "A không phải là B",
+              "formation": "N1 は N2 じゃありません",
+              "usage": "Phủ định lịch sự của です. では ありません trang trọng hơn じゃありません trong văn viết.",
+              "example_jp": "これはほんじゃありません。",
+              "example_reading": "Kore wa hon ja arimasen.",
+              "example_meaning": "Đây không phải là sách."
+            },
+            {
+              "key": "n5:03",
+              "position": 3,
+              "pattern": "〜は〜ですか",
+              "meaning": "A có phải là B không?",
+              "formation": "N1 は N2 ですか",
+              "usage": "Thêm か vào cuối câu để tạo câu hỏi có/không. Cuối câu hỏi dùng dấu 。 trong văn viết.",
+              "example_jp": "あなたはせんせいですか。",
+              "example_reading": "Anata wa sensei desu ka.",
+              "example_meaning": "Bạn có phải là giáo viên không?"
+            },
+            {
+              "key": "n5:04",
+              "position": 4,
+              "pattern": "〜も〜です",
+              "meaning": "A cũng là B",
+              "formation": "N も N2 です",
+              "usage": "も thay cho は để nói “cũng”, dùng khi bổ sung một đối tượng giống với điều vừa nói.",
+              "example_jp": "わたしもがくせいです。",
+              "example_reading": "Watashi mo gakusei desu.",
+              "example_meaning": "Tôi cũng là học sinh."
+            }
+          ]
+        },
+        {
+          "id": "n5-g2",
+          "position": 2,
+          "title": "Trợ từ cơ bản",
+          "emoji": "🔗",
+          "tip": "Phân biệt を (đối tượng), に (đích/thời điểm), で (nơi/phương tiện), の (sở hữu).",
+          "items": [
+            {
+              "key": "n5:05",
+              "position": 1,
+              "pattern": "〜の〜",
+              "meaning": "B của A",
+              "formation": "N1 の N2",
+              "usage": "の nối hai danh từ, thường chỉ sở hữu, thuộc về hoặc mối quan hệ (sách của tôi, giáo viên tiếng Nhật).",
+              "example_jp": "これはわたしのほんです。",
+              "example_reading": "Kore wa watashi no hon desu.",
+              "example_meaning": "Đây là sách của tôi."
+            },
+            {
+              "key": "n5:06",
+              "position": 2,
+              "pattern": "〜を〜",
+              "meaning": "Làm gì với đối tượng",
+              "formation": "N を V",
+              "usage": "を đánh dấu tân ngữ trực tiếp của động từ: hành động tác động lên đối tượng nào thì đứng sau đối tượng đó.",
+              "example_jp": "まいにちごはんをたべます。",
+              "example_reading": "Mainichi gohan o tabemasu.",
+              "example_meaning": "Mỗi ngày tôi ăn cơm."
+            },
+            {
+              "key": "n5:07",
+              "position": 3,
+              "pattern": "〜に〜",
+              "meaning": "Ở / đến / vào (thời điểm, đích đến)",
+              "formation": "N に V",
+              "usage": "に chỉ thời điểm cụ thể của hành động hoặc điểm đến sau động từ di chuyển (いきます, きます, かえります).",
+              "example_jp": "あしたがっこうにいきます。",
+              "example_reading": "Ashita gakkou ni ikimasu.",
+              "example_meaning": "Ngày mai tôi đi đến trường."
+            },
+            {
+              "key": "n5:08",
+              "position": 4,
+              "pattern": "〜で〜",
+              "meaning": "Bằng / tại (phương tiện, địa điểm)",
+              "formation": "N で V",
+              "usage": "で chỉ địa điểm diễn ra hành động, phương tiện đi lại hoặc công cụ thực hiện hành vi.",
+              "example_jp": "でんしゃでかいしゃへいきます。",
+              "example_reading": "Densha de kaisha e ikimasu.",
+              "example_meaning": "Tôi đến công ty bằng tàu điện."
+            }
+          ]
+        },
+        {
+          "id": "n5-g3",
+          "position": 3,
+          "title": "Động từ & thì",
+          "emoji": "🏃",
+          "tip": "Phân biệt hiện tại/tương lai (ます) với quá khứ (ました); ません/ませんでした dùng cho phủ định.",
+          "items": [
+            {
+              "key": "n5:09",
+              "position": 1,
+              "pattern": "〜ます／〜ません",
+              "meaning": "Làm / không làm (lịch sự)",
+              "formation": "Vます／Vません",
+              "usage": "Thể lịch sự dùng cho hiện tại hoặc tương lai. ません là phủ định, không dùng để nói hành động đã xảy ra.",
+              "example_jp": "あさごはんをたべます。",
+              "example_reading": "Asagohan o tabemasu.",
+              "example_meaning": "Tôi ăn sáng."
+            },
+            {
+              "key": "n5:10",
+              "position": 2,
+              "pattern": "〜ました／〜ませんでした",
+              "meaning": "Đã làm / đã không làm",
+              "formation": "Vました／Vませんでした",
+              "usage": "Thể lịch sự quá khứ. ました là khẳng định, ませんでした là phủ định của hành động đã xảy ra.",
+              "example_jp": "きのうえいがをみました。",
+              "example_reading": "Kinou eiga o mimashita.",
+              "example_meaning": "Hôm qua tôi đã xem phim."
+            },
+            {
+              "key": "n5:11",
+              "position": 3,
+              "pattern": "〜ています",
+              "meaning": "Đang làm / trạng thái đang diễn ra",
+              "formation": "Vて + います",
+              "usage": "Thể て + います diễn tả hành động đang tiếp diễn hoặc trạng thái kéo dài tại thời điểm nói.",
+              "example_jp": "いまほんをよんでいます。",
+              "example_reading": "Ima hon o yonde imasu.",
+              "example_meaning": "Bây giờ tôi đang đọc sách."
+            },
+            {
+              "key": "n5:12",
+              "position": 4,
+              "pattern": "〜てください",
+              "meaning": "Xin hãy làm gì",
+              "formation": "Vて + ください",
+              "usage": "Dùng để nhờ, đề nghị hoặc hướng dẫn lịch sự người nghe thực hiện hành động.",
+              "example_jp": "みずをのんでください。",
+              "example_reading": "Mizu o nonde kudasai.",
+              "example_meaning": "Hãy uống nước."
+            }
+          ]
+        },
+        {
+          "id": "n5-g4",
+          "position": 4,
+          "title": "Tính từ, mong muốn & tồn tại",
+          "emoji": "🌈",
+          "tip": "Tính từ đuôi い và đuôi な có cách nối khác nhau; ほしい/たい luôn gắn với ngôi thứ nhất trong câu trần thuật.",
+          "items": [
+            {
+              "key": "n5:13",
+              "position": 1,
+              "pattern": "〜いです／〜くないです",
+              "meaning": "Tính từ đuôi い: khẳng định / phủ định",
+              "formation": "Aい + です／Aい (bỏ い) + くないです",
+              "usage": "Tính từ đuôi い giữ nguyên trước です khi khẳng định; bỏ い thêm くないです để phủ định.",
+              "example_jp": "このほんはたかくないです。",
+              "example_reading": "Kono hon wa takakunai desu.",
+              "example_meaning": "Cuốn sách này không đắt."
+            },
+            {
+              "key": "n5:14",
+              "position": 2,
+              "pattern": "〜なN",
+              "meaning": "Tính từ đuôi な bổ nghĩa cho danh từ",
+              "formation": "Aな + N",
+              "usage": "Tính từ đuôi な dùng な khi đứng trước danh từ để bổ nghĩa; khi đứng cuối câu thì dùng です.",
+              "example_jp": "ここはしずかなこうえんです。",
+              "example_reading": "Koko wa shizuka na kouen desu.",
+              "example_meaning": "Đây là công viên yên tĩnh."
+            },
+            {
+              "key": "n5:15",
+              "position": 3,
+              "pattern": "〜がほしいです",
+              "meaning": "Muốn có thứ gì",
+              "formation": "N が ほしいです",
+              "usage": "Diễn tả mong muốn sở hữu đồ vật. Đối tượng mong muốn đi với trợ từ が.",
+              "example_jp": "あたらしいかばんがほしいです。",
+              "example_reading": "Atarashii kaban ga hoshii desu.",
+              "example_meaning": "Tôi muốn có một chiếc cặp mới."
+            },
+            {
+              "key": "n5:16",
+              "position": 4,
+              "pattern": "〜たいです",
+              "meaning": "Muốn làm gì",
+              "formation": "Vます (bỏ ます) + たいです",
+              "usage": "Diễn tả mong muốn thực hiện hành động của người nói; chia như tính từ đuôi い (たくないです).",
+              "example_jp": "にほんへいきたいです。",
+              "example_reading": "Nihon e ikitai desu.",
+              "example_meaning": "Tôi muốn đi Nhật."
+            }
+          ]
+        },
+        {
+          "id": "n5-g5",
+          "position": 5,
+          "title": "Tồn tại, so sánh & lời mời",
+          "emoji": "🗺️",
+          "tip": "Chú ý あります (đồ vật) khác います (người/động vật); nắm mẫu so sánh より〜のほうが và lời rủ ましょう.",
+          "items": [
+            {
+              "key": "n5:17",
+              "position": 1,
+              "pattern": "〜があります／います",
+              "meaning": "Có (đồ vật / người, động vật)",
+              "formation": "N が あります／います",
+              "usage": "あります dùng cho đồ vật, います dùng cho người và động vật. Địa điểm đặt trước に.",
+              "example_jp": "へやにねこがいます。",
+              "example_reading": "Heya ni neko ga imasu.",
+              "example_meaning": "Trong phòng có một con mèo."
+            },
+            {
+              "key": "n5:18",
+              "position": 2,
+              "pattern": "〜より〜のほうが",
+              "meaning": "A hơn B",
+              "formation": "A より B のほうが + Adj",
+              "usage": "より đánh dấu mốc so sánh, のほうが nhấn mạnh đối tượng hơn. Cuối câu dùng です.",
+              "example_jp": "なつよりふゆのほうがすきです。",
+              "example_reading": "Natsu yori fuyu no hou ga suki desu.",
+              "example_meaning": "Tôi thích mùa đông hơn mùa hè."
+            },
+            {
+              "key": "n5:19",
+              "position": 3,
+              "pattern": "〜ましょう／〜ませんか",
+              "meaning": "Cùng làm nhé / Bạn có muốn...?",
+              "formation": "Vます (bỏ ます) + ましょう／ませんか",
+              "usage": "ましょう là rủ rê thân mật; ませんか lịch sự hơn và mang tính hỏi ý người nghe.",
+              "example_jp": "いっしょにひるごはんをたべませんか。",
+              "example_reading": "Issho ni hirugohan o tabemasen ka.",
+              "example_meaning": "Chúng ta cùng ăn trưa nhé?"
+            },
+            {
+              "key": "n5:20",
+              "position": 4,
+              "pattern": "〜から〜まで",
+              "meaning": "Từ... đến...",
+              "formation": "N から N まで",
+              "usage": "から chỉ điểm bắt đầu, まで chỉ điểm kết thúc; dùng cho cả thời gian và địa điểm.",
+              "example_jp": "ぎんこうはくじからさんじまでです。",
+              "example_reading": "Ginkou wa kuji kara sanji made desu.",
+              "example_meaning": "Ngân hàng mở từ 9 giờ đến 3 giờ."
+            }
+          ]
+        },
+        {
+          "id": "n5-g6",
+          "position": 6,
+          "title": "Trợ từ & liên kết cơ bản",
+          "emoji": "🔗",
+          "tip": "Phân biệt へ (hướng đi), と (cùng ai), や (liệt kê tiêu biểu) và が (nhưng).",
+          "items": [
+            {
+              "key": "n5:21",
+              "position": 1,
+              "pattern": "〜へ〜",
+              "meaning": "Đi về phía / đến...",
+              "formation": "N へ V (di chuyển)",
+              "usage": "へ chỉ hướng di chuyển, gần nghĩa với に nhưng nhấn mạnh phương hướng hơn là điểm đến.",
+              "example_jp": "あしたきょうとへいきます。",
+              "example_reading": "Ashita Kyouto e ikimasu.",
+              "example_meaning": "Ngày mai tôi sẽ đi Kyoto."
+            },
+            {
+              "key": "n5:22",
+              "position": 2,
+              "pattern": "〜と〜",
+              "meaning": "Cùng với...",
+              "formation": "N と V",
+              "usage": "と đứng sau người hoặc con vật cùng thực hiện hành động với chủ thể, nghĩa là “với, cùng”.",
+              "example_jp": "まいあさかぞくとごはんをたべます。",
+              "example_reading": "Maiasa kazoku to gohan o tabemasu.",
+              "example_meaning": "Mỗi sáng tôi ăn cơm cùng gia đình."
+            },
+            {
+              "key": "n5:23",
+              "position": 3,
+              "pattern": "〜や〜",
+              "meaning": "... và ... (v.v.)",
+              "formation": "N や N (など)",
+              "usage": "や liệt kê vài ví dụ tiêu biểu, ngụ ý còn những thứ khác tương tự; khác と (liệt kê đầy đủ).",
+              "example_jp": "つくえのうえにほんやノートがあります。",
+              "example_reading": "Tsukue no ue ni hon ya nooto ga arimasu.",
+              "example_meaning": "Trên bàn có sách, vở và nhiều thứ khác."
+            },
+            {
+              "key": "n5:24",
+              "position": 4,
+              "pattern": "〜が〜",
+              "meaning": "Nhưng...",
+              "formation": "Câu 1 + が + Câu 2",
+              "usage": "が nối hai câu, nêu ý tương phản nhẹ; cũng dùng để mở đầu câu trả lời một cách lịch sự.",
+              "example_jp": "このへやはせまいですが、あかるいです。",
+              "example_reading": "Kono heya wa semai desu ga, akarui desu.",
+              "example_meaning": "Căn phòng này chật nhưng sáng sủa."
+            }
+          ]
+        },
+        {
+          "id": "n5-g7",
+          "position": 7,
+          "title": "Thời gian & sở thích",
+          "emoji": "⏰",
+          "tip": "Chú ý thể của động từ trước まえに (Vる), あとで (Vた) và とき.",
+          "items": [
+            {
+              "key": "n5:25",
+              "position": 1,
+              "pattern": "〜まえに",
+              "meaning": "Trước khi...",
+              "formation": "Vる／N の + まえに",
+              "usage": "Hành động ở vế sau xảy ra trước hành động nêu ở vế trước; vế trước dùng thể từ điển.",
+              "example_jp": "ねるまえにテレビをみます。",
+              "example_reading": "Neru mae ni terebi o mimasu.",
+              "example_meaning": "Tôi xem tivi trước khi đi ngủ."
+            },
+            {
+              "key": "n5:26",
+              "position": 2,
+              "pattern": "〜あとで",
+              "meaning": "Sau khi...",
+              "formation": "Vた形／N の + あとで",
+              "usage": "Hành động ở vế sau xảy ra sau khi hành động vế trước đã hoàn tất; vế trước dùng thể た.",
+              "example_jp": "ごはんのあとでさんぽします。",
+              "example_reading": "Gohan no ato de sanpo shimasu.",
+              "example_meaning": "Sau bữa cơm tôi đi dạo."
+            },
+            {
+              "key": "n5:27",
+              "position": 3,
+              "pattern": "〜とき",
+              "meaning": "Khi...",
+              "formation": "Vる／Vた／Vている／Adj／N の + とき",
+              "usage": "Nêu thời điểm hành động xảy ra; thì của vế とき phản ánh thời điểm đó so với hành động chính.",
+              "example_jp": "にほんへいくとき、カメラをかいます。",
+              "example_reading": "Nihon e iku toki, kamera o kaimasu.",
+              "example_meaning": "Khi đi Nhật tôi sẽ mua máy ảnh."
+            },
+            {
+              "key": "n5:28",
+              "position": 4,
+              "pattern": "〜がすきです／きらいです",
+              "meaning": "Thích / ghét...",
+              "formation": "N が すきです／きらいです",
+              "usage": "Đối tượng được thích hoặc ghét đi với trợ từ が; すき và きらい là tính từ đuôi な.",
+              "example_jp": "わたしはにほんのたべものがすきです。",
+              "example_reading": "Watashi wa Nihon no tabemono ga suki desu.",
+              "example_meaning": "Tôi thích đồ ăn Nhật."
+            }
+          ]
+        },
+        {
+          "id": "n5-g8",
+          "position": 8,
+          "title": "Quy tắc & mức độ cần thiết",
+          "emoji": "📏",
+          "tip": "Phân biệt cấm (てはいけません), không cần (なくてもいい), bắt buộc (なければ) và đừng (ないでください).",
+          "items": [
+            {
+              "key": "n5:29",
+              "position": 1,
+              "pattern": "〜てはいけません",
+              "meaning": "Không được...",
+              "formation": "Vて + はいけません",
+              "usage": "Diễn tả điều bị cấm, không được phép làm; thường dùng để nêu quy định, nội quy.",
+              "example_jp": "ここでたばこをすってはいけません。",
+              "example_reading": "Koko de tabako o sutte wa ikemasen.",
+              "example_meaning": "Không được hút thuốc ở đây."
+            },
+            {
+              "key": "n5:30",
+              "position": 2,
+              "pattern": "〜なくてもいいです",
+              "meaning": "Không cần... cũng được",
+              "formation": "Vない (bỏ い) + くてもいいです",
+              "usage": "Diễn tả không cần thiết phải làm hành động đó; mang nghĩa cho phép không làm.",
+              "example_jp": "あしたはこなくてもいいです。",
+              "example_reading": "Ashita wa konakute mo ii desu.",
+              "example_meaning": "Ngày mai bạn không cần đến cũng được."
+            },
+            {
+              "key": "n5:31",
+              "position": 3,
+              "pattern": "〜なければなりません",
+              "meaning": "Phải...",
+              "formation": "Vない (bỏ い) + ければなりません",
+              "usage": "Diễn tả nghĩa vụ hoặc sự bắt buộc phải làm; dạng nói thân mật là なきゃ.",
+              "example_jp": "まいにちべんきょうしなければなりません。",
+              "example_reading": "Mainichi benkyou shinakereba narimasen.",
+              "example_meaning": "Mỗi ngày tôi phải học bài."
+            },
+            {
+              "key": "n5:32",
+              "position": 4,
+              "pattern": "〜ないでください",
+              "meaning": "Xin đừng...",
+              "formation": "Vない + でください",
+              "usage": "Lời đề nghị hoặc dặn dò lịch sự đừng làm một việc gì đó.",
+              "example_jp": "ここにくるまをとめないでください。",
+              "example_reading": "Koko ni kuruma o tomenaide kudasai.",
+              "example_meaning": "Xin đừng đỗ xe ở đây."
+            }
+          ]
+        },
+        {
+          "id": "n5-g9",
+          "position": 9,
+          "title": "Giao tiếp hằng ngày",
+          "emoji": "💬",
+          "tip": "Nắm các mẫu ngắn dùng hằng ngày khi mua sắm, mời đi và nói về khả năng.",
+          "items": [
+            {
+              "key": "n5:33",
+              "position": 1,
+              "pattern": "〜てから",
+              "meaning": "Sau khi... rồi mới...",
+              "formation": "Vて + から",
+              "usage": "Nhấn mạnh trình tự thời gian: làm xong việc trước rồi mới thực hiện việc sau.",
+              "example_jp": "てをあらってから、ごはんをたべます。",
+              "example_reading": "Te o aratte kara, gohan o tabemasu.",
+              "example_meaning": "Rửa tay xong rồi mới ăn cơm."
+            },
+            {
+              "key": "n5:34",
+              "position": 2,
+              "pattern": "〜をください",
+              "meaning": "Cho tôi...",
+              "formation": "N をください",
+              "usage": "Dùng khi yêu cầu hoặc mua một đồ vật một cách lịch sự, ngắn gọn.",
+              "example_jp": "すみません、このほんをください。",
+              "example_reading": "Sumimasen, kono hon o kudasai.",
+              "example_meaning": "Xin lỗi, cho tôi cuốn sách này."
+            },
+            {
+              "key": "n5:35",
+              "position": 3,
+              "pattern": "〜にいきます／にきます",
+              "meaning": "Đi / đến để làm...",
+              "formation": "Vます (bỏ ます) + にいきます／にきます",
+              "usage": "Diễn tả mục đích của việc di chuyển: đi hoặc đến đâu đó để làm gì.",
+              "example_jp": "あしたはえいがをみにいきます。",
+              "example_reading": "Ashita wa eiga o mi ni ikimasu.",
+              "example_meaning": "Ngày mai tôi đi xem phim."
+            },
+            {
+              "key": "n5:36",
+              "position": 4,
+              "pattern": "〜ができます",
+              "meaning": "Biết / Có thể...",
+              "formation": "N ができます",
+              "usage": "Nói về năng lực, kỹ năng hoặc việc có thể thực hiện được, thường đi với danh từ.",
+              "example_jp": "あねはピアノができます。",
+              "example_reading": "Ane wa piano ga dekimasu.",
+              "example_meaning": "Chị tôi biết chơi đàn piano."
+            }
+          ]
+        },
+        {
+          "id": "n5-g10",
+          "position": 10,
+          "title": "Cảm nhận & hỏi ý",
+          "emoji": "💭",
+          "tip": "Dùng どうですか để hỏi ý, いちばん để so sánh nhất và ね/よ để điều chỉnh sắc thái câu.",
+          "items": [
+            {
+              "key": "n5:37",
+              "position": 1,
+              "pattern": "〜はどうですか",
+              "meaning": "... thì thế nào?",
+              "formation": "N はどうですか",
+              "usage": "Hỏi ý kiến, cảm nhận hoặc đưa ra gợi ý về một người, vật, địa điểm.",
+              "example_jp": "あたらしいレストランはどうですか。",
+              "example_reading": "Atarashii resutoran wa dou desu ka.",
+              "example_meaning": "Nhà hàng mới thế nào?"
+            },
+            {
+              "key": "n5:38",
+              "position": 2,
+              "pattern": "〜がいちばん",
+              "meaning": "... nhất",
+              "formation": "N／Nhóm + のなかで + N が いちばん + Adj",
+              "usage": "Dùng để so sánh nhất trong một phạm vi được nêu bởi のなかで.",
+              "example_jp": "くだもののなかでりんごがいちばんすきです。",
+              "example_reading": "Kudamono no naka de ringo ga ichiban suki desu.",
+              "example_meaning": "Trong các loại trái cây, tôi thích táo nhất."
+            },
+            {
+              "key": "n5:39",
+              "position": 3,
+              "pattern": "〜ね／〜よ",
+              "meaning": "Nhỉ / ... đấy",
+              "formation": "Cuối câu",
+              "usage": "ね dùng để tìm đồng cảm, xác nhận; よ cung cấp thông tin mới hoặc nhấn mạnh điều muốn nói.",
+              "example_jp": "このケーキはおいしいですね。",
+              "example_reading": "Kono keeki wa oishii desu ne.",
+              "example_meaning": "Chiếc bánh này ngon nhỉ."
+            },
+            {
+              "key": "n5:40",
+              "position": 4,
+              "pattern": "〜がいいです",
+              "meaning": "... thì tốt / tôi chọn...",
+              "formation": "N がいいです",
+              "usage": "Nêu lựa chọn, sở thích hoặc lời khuyên về thứ phù hợp với mình.",
+              "example_jp": "わたしはあおいかばんがいいです。",
+              "example_reading": "Watashi wa aoi kaban ga ii desu.",
+              "example_meaning": "Tôi thích chiếc cặp màu xanh hơn."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "n4",
+      "position": 2,
+      "label": "N4",
+      "name": "Sơ cấp 2",
+      "jp": "初中級",
+      "emoji": "🌿",
+      "exam": "JLPT N4",
+      "description": "Mở rộng thể て, nguyên nhân – điều kiện, kế hoạch, so sánh và kính ngữ cơ bản.",
+      "exam_note": "Trọng tâm Ngữ pháp N4: thể て nâng cao, ので/のに, たら/ば/なら, つもり, kinh nghiệm và kính ngữ nhập môn.",
+      "groups": [
+        {
+          "id": "n4-g1",
+          "position": 1,
+          "title": "Thể て & trạng thái",
+          "emoji": "🔧",
+          "tip": "Phân biệt てみる (thử), ておく (làm sẵn), てしまう (hoàn tất/lỡ) và ながら (làm song song).",
+          "items": [
+            {
+              "key": "n4:01",
+              "position": 1,
+              "pattern": "〜てみる",
+              "meaning": "Thử làm gì",
+              "formation": "Vて + みる",
+              "usage": "Diễn tả thử thực hiện hành động để xem kết quả hoặc cảm nhận thế nào.",
+              "example_jp": "にほんりょうりをつくってみました。",
+              "example_reading": "Nihon ryouri o tsukutte mimashita.",
+              "example_meaning": "Tôi đã thử nấu món ăn Nhật."
+            },
+            {
+              "key": "n4:02",
+              "position": 2,
+              "pattern": "〜ておく",
+              "meaning": "Làm sẵn / chuẩn bị trước",
+              "formation": "Vて + おく",
+              "usage": "Làm một việc từ trước để chuẩn bị cho việc sau, hoặc giữ nguyên trạng thái.",
+              "example_jp": "かいぎのまえにしりょうをよんでおきます。",
+              "example_reading": "Kaigi no mae ni shiryou o yonde okimasu.",
+              "example_meaning": "Trước cuộc họp tôi đọc trước tài liệu."
+            },
+            {
+              "key": "n4:03",
+              "position": 3,
+              "pattern": "〜てしまう",
+              "meaning": "Lỡ làm / làm xong hẳn",
+              "formation": "Vて + しまう",
+              "usage": "Diễn tả việc hoàn tất, hoặc sắc thái tiếc nuối khi lỡ làm một việc ngoài ý muốn.",
+              "example_jp": "でんしゃにさいふをわすれてしまいました。",
+              "example_reading": "Densha ni saifu o wasurete shimaimashita.",
+              "example_meaning": "Tôi lỡ để quên ví trên tàu."
+            },
+            {
+              "key": "n4:04",
+              "position": 4,
+              "pattern": "〜ながら",
+              "meaning": "Vừa... vừa...",
+              "formation": "Vます (bỏ ます) + ながら + V2",
+              "usage": "Hai hành động diễn ra cùng lúc; hành động chính, được nhấn mạnh, nằm ở vế sau.",
+              "example_jp": "おんがくをききながらべんきょうします。",
+              "example_reading": "Ongaku o kiki nagara benkyou shimasu.",
+              "example_meaning": "Tôi vừa nghe nhạc vừa học bài."
+            }
+          ]
+        },
+        {
+          "id": "n4-g2",
+          "position": 2,
+          "title": "Nguyên nhân, lý do & mức độ",
+          "emoji": "💡",
+          "tip": "ので lịch sự/khách quan hơn から; のに thể hiện kết quả trái dự đoán; すぎる mang sắc thái quá mức.",
+          "items": [
+            {
+              "key": "n4:05",
+              "position": 1,
+              "pattern": "〜ので",
+              "meaning": "Vì... nên... (lịch sự, khách quan)",
+              "formation": "Câu thường + ので",
+              "usage": "Nêu lý do một cách nhẹ nhàng, khách quan; thường dùng trong giao tiếp lịch sự và văn viết.",
+              "example_jp": "あめがふったので、でかけませんでした。",
+              "example_reading": "Ame ga futta node, dekakemasen deshita.",
+              "example_meaning": "Vì trời mưa nên tôi đã không ra ngoài."
+            },
+            {
+              "key": "n4:06",
+              "position": 2,
+              "pattern": "〜のに",
+              "meaning": "Mặc dù... nhưng...",
+              "formation": "Câu thường + のに",
+              "usage": "Diễn tả kết quả trái với dự đoán, thường kèm cảm giác bất ngờ, tiếc nuối hoặc bất mãn.",
+              "example_jp": "たくさんべんきょうしたのに、テストはむずかしかったです。",
+              "example_reading": "Takusan benkyou shita noni, tesuto wa muzukashikatta desu.",
+              "example_meaning": "Tôi đã học rất nhiều vậy mà bài kiểm tra vẫn khó."
+            },
+            {
+              "key": "n4:07",
+              "position": 3,
+              "pattern": "〜すぎる",
+              "meaning": "Quá...",
+              "formation": "Vます (bỏ ます)／Aい (bỏ い)／Aな + すぎる",
+              "usage": "Diễn tả mức độ vượt quá giới hạn bình thường, thường hàm ý không tốt hoặc không phù hợp.",
+              "example_jp": "このコーヒーはあますぎます。",
+              "example_reading": "Kono koohii wa amasugimasu.",
+              "example_meaning": "Cà phê này quá ngọt."
+            },
+            {
+              "key": "n4:08",
+              "position": 4,
+              "pattern": "〜やすい／〜にくい",
+              "meaning": "Dễ / khó làm gì",
+              "formation": "Vます (bỏ ます) + やすい／にくい",
+              "usage": "Diễn tả tính chất dễ hoặc khó thực hiện của một hành động; chia như tính từ đuôi い.",
+              "example_jp": "このほんはよみやすいです。",
+              "example_reading": "Kono hon wa yomiyasui desu.",
+              "example_meaning": "Cuốn sách này dễ đọc."
+            }
+          ]
+        },
+        {
+          "id": "n4-g3",
+          "position": 3,
+          "title": "Điều kiện & giả định",
+          "emoji": "🔀",
+          "tip": "たら dùng cho trình tự/giả định, ば cho điều kiện chung, なら dựa trên thông tin người kia nói, ても cho nhượng bộ.",
+          "items": [
+            {
+              "key": "n4:09",
+              "position": 1,
+              "pattern": "〜たら",
+              "meaning": "Nếu / Khi... thì...",
+              "formation": "Vた／Aかった／Nだった + ら",
+              "usage": "Diễn tả điều kiện giả định hoặc trình tự: sau khi việc trước xảy ra thì thực hiện việc sau.",
+              "example_jp": "じかんがあったら、えいがをみましょう。",
+              "example_reading": "Jikan ga attara, eiga o mimashou.",
+              "example_meaning": "Nếu có thời gian, chúng ta xem phim nhé."
+            },
+            {
+              "key": "n4:10",
+              "position": 2,
+              "pattern": "〜ば",
+              "meaning": "Nếu... thì...",
+              "formation": "Vば／Aければ／Aななら",
+              "usage": "Điều kiện giả định chung, thường dùng cho quy luật, lời khuyên hoặc khả năng.",
+              "example_jp": "まいにちれんしゅうすれば、じょうずになります。",
+              "example_reading": "Mainichi renshuu sureba, jouzu ni narimasu.",
+              "example_meaning": "Nếu luyện tập mỗi ngày thì sẽ giỏi lên."
+            },
+            {
+              "key": "n4:11",
+              "position": 3,
+              "pattern": "〜なら",
+              "meaning": "Nếu là... thì...",
+              "formation": "N／Câu thường + なら",
+              "usage": "Đưa ra phán đoán/hành động dựa trên thông tin hoặc tình huống người đối diện vừa nêu.",
+              "example_jp": "にほんへいくなら、カメラをかってください。",
+              "example_reading": "Nihon e iku nara, kamera o katte kudasai.",
+              "example_meaning": "Nếu bạn đi Nhật thì hãy mua giúp tôi máy ảnh."
+            },
+            {
+              "key": "n4:12",
+              "position": 4,
+              "pattern": "〜ても",
+              "meaning": "Dù... vẫn...",
+              "formation": "Vて + も",
+              "usage": "Diễn tả kết quả không thay đổi dù điều kiện nêu ở vế trước có xảy ra.",
+              "example_jp": "あめがふっても、しあいをします。",
+              "example_reading": "Ame ga futte mo, shiai o shimasu.",
+              "example_meaning": "Dù trời mưa, trận đấu vẫn diễn ra."
+            }
+          ]
+        },
+        {
+          "id": "n4-g4",
+          "position": 4,
+          "title": "Ý định, dự định & kinh nghiệm",
+          "emoji": "📅",
+          "tip": "つもり là dự định đã cân nhắc; ようと思う là quyết định ngay lúc nói; たことがある là kinh nghiệm.",
+          "items": [
+            {
+              "key": "n4:13",
+              "position": 1,
+              "pattern": "〜つもりです",
+              "meaning": "Dự định...",
+              "formation": "V辞書形／Vない + つもりです",
+              "usage": "Diễn tả dự định đã được người nói suy nghĩ trước, thường dùng cho kế hoạch cá nhân.",
+              "example_jp": "らいねんにほんへりゅうがくするつもりです。",
+              "example_reading": "Rainen Nihon e ryuugaku suru tsumori desu.",
+              "example_meaning": "Năm sau tôi dự định du học Nhật."
+            },
+            {
+              "key": "n4:14",
+              "position": 2,
+              "pattern": "〜たことがある",
+              "meaning": "Đã từng...",
+              "formation": "Vた + ことがある",
+              "usage": "Diễn tả kinh nghiệm đã trải qua trong quá khứ, không nhấn mạnh thời điểm cụ thể.",
+              "example_jp": "わたしはすしをたべたことがあります。",
+              "example_reading": "Watashi wa sushi o tabeta koto ga arimasu.",
+              "example_meaning": "Tôi đã từng ăn sushi."
+            },
+            {
+              "key": "n4:15",
+              "position": 3,
+              "pattern": "〜ことができます",
+              "meaning": "Có thể...",
+              "formation": "V辞書形 + ことができます",
+              "usage": "Diễn tả khả năng, năng lực hoặc điều kiện cho phép thực hiện hành động.",
+              "example_jp": "わたしはにほんごをはなすことができます。",
+              "example_reading": "Watashi wa Nihongo o hanasu koto ga dekimasu.",
+              "example_meaning": "Tôi có thể nói tiếng Nhật."
+            },
+            {
+              "key": "n4:16",
+              "position": 4,
+              "pattern": "〜ようと思います",
+              "meaning": "Định sẽ...",
+              "formation": "Vよう + と思います",
+              "usage": "Diễn tả ý định vừa nảy ra hoặc quyết định tại thời điểm nói; dùng với động từ ý chí.",
+              "example_jp": "あしたはやくおきようとおもいます。",
+              "example_reading": "Ashita wa hayaku okiyou to omoimasu.",
+              "example_meaning": "Ngày mai tôi định dậy sớm."
+            }
+          ]
+        },
+        {
+          "id": "n4-g5",
+          "position": 5,
+          "title": "Biến đổi, cho nhận & kính ngữ cơ bản",
+          "emoji": "🎩",
+          "tip": "Phân biệt あげる (mình cho) và もらう (mình nhận); kính ngữ tôn trọng hành động của người khác bằng お〜になる.",
+          "items": [
+            {
+              "key": "n4:17",
+              "position": 1,
+              "pattern": "〜になる／〜くなる",
+              "meaning": "Trở nên...",
+              "formation": "N に／Aな に／Aい く + なる",
+              "usage": "Diễn tả sự thay đổi trạng thái theo thời gian. Danh từ và tính từ な dùng に, tính từ い dùng く.",
+              "example_jp": "だんだんさむくなりました。",
+              "example_reading": "Dandan samuku narimashita.",
+              "example_meaning": "Trời dần trở nên lạnh hơn."
+            },
+            {
+              "key": "n4:18",
+              "position": 2,
+              "pattern": "〜てあげる／〜てもらう",
+              "meaning": "Làm cho / được người khác làm cho",
+              "formation": "Vて + あげる／もらう",
+              "usage": "あげる: người nói làm việc có lợi cho người khác. もらう: người nói nhận việc có lợi từ người khác.",
+              "example_jp": "ともだちににほんごをおしえてあげました。",
+              "example_reading": "Tomodachi ni Nihongo o oshiete agemashita.",
+              "example_meaning": "Tôi đã dạy tiếng Nhật cho bạn."
+            },
+            {
+              "key": "n4:19",
+              "position": 3,
+              "pattern": "お〜になる／〜される",
+              "meaning": "Kính ngữ tôn trọng hành động",
+              "formation": "お + Vます (bỏ ます) + になる／Vられる",
+              "usage": "Nâng hành động của người trên hoặc người cần kính trọng. お〜になる là dạng kính ngữ phổ biến.",
+              "example_jp": "せんせいはもうかえりになりました。",
+              "example_reading": "Sensei wa mou kaeri ni narimashita.",
+              "example_meaning": "Thầy đã về rồi ạ."
+            },
+            {
+              "key": "n4:20",
+              "position": 4,
+              "pattern": "〜そうです（様態）",
+              "meaning": "Trông có vẻ...",
+              "formation": "Vます (bỏ ます)／Aい (bỏ い) + そうです",
+              "usage": "Phỏng đoán dựa trên vẻ ngoài. Với tính từ な giữ nguyên gốc trước そうです; いい → よさそうです.",
+              "example_jp": "このケーキはおいしそうです。",
+              "example_reading": "Kono keeki wa oishisou desu.",
+              "example_meaning": "Chiếc bánh này trông ngon quá."
+            }
+          ]
+        },
+        {
+          "id": "n4-g6",
+          "position": 6,
+          "title": "Trạng thái & diễn tiến",
+          "emoji": "🔄",
+          "tip": "Phân biệt てある (kết quả còn lại), てくる/ていく (hướng vận động), ところ (thời điểm) và たばかり.",
+          "items": [
+            {
+              "key": "n4:21",
+              "position": 1,
+              "pattern": "〜てある",
+              "meaning": "Đã được... (trạng thái còn lại)",
+              "formation": "N が + Vて + ある",
+              "usage": "Tả trạng thái do hành động có chủ ý để lại và vẫn còn hiện tại; đối tượng thường đi với が.",
+              "example_jp": "まどがしめてあります。",
+              "example_reading": "Mado ga shimete arimasu.",
+              "example_meaning": "Cửa sổ đã được đóng sẵn."
+            },
+            {
+              "key": "n4:22",
+              "position": 2,
+              "pattern": "〜てくる／〜ていく",
+              "meaning": "... dần / bắt đầu...",
+              "formation": "Vて + くる／いく",
+              "usage": "てくる: thay đổi tiến dần tới hiện tại hoặc hướng về phía người nói; ていく: tiếp diễn hoặc hướng xa dần.",
+              "example_jp": "すこしずつあたたかくなってきました。",
+              "example_reading": "Sukoshi zutsu atatakaku natte kimashita.",
+              "example_meaning": "Trời đã bắt đầu ấm dần lên."
+            },
+            {
+              "key": "n4:23",
+              "position": 3,
+              "pattern": "〜ところです",
+              "meaning": "Sắp / đang / vừa mới...",
+              "formation": "Vる + ところです (sắp)／Vている + ところです (đang)／Vた + ところです (vừa)",
+              "usage": "Nhấn mạnh hành động đúng ngay thời điểm nói hoặc ngay trước/sau thời điểm nói.",
+              "example_jp": "いまからでかけるところです。",
+              "example_reading": "Ima kara dekakeru tokoro desu.",
+              "example_meaning": "Bây giờ tôi chuẩn bị ra ngoài."
+            },
+            {
+              "key": "n4:24",
+              "position": 4,
+              "pattern": "〜たばかりです",
+              "meaning": "Vừa mới...",
+              "formation": "Vた + ばかりです",
+              "usage": "Việc gì đó vừa xảy ra chưa lâu theo cảm nhận người nói; khác たところ (vừa đúng lúc).",
+              "example_jp": "にほんへきたばかりです。",
+              "example_reading": "Nihon e kita bakari desu.",
+              "example_meaning": "Tôi vừa mới đến Nhật."
+            }
+          ]
+        },
+        {
+          "id": "n4-g7",
+          "position": 7,
+          "title": "Phỏng đoán & đánh giá",
+          "emoji": "🤔",
+          "tip": "Phân biệt mức độ chắc chắn: はず (có căn cứ) > よう/みたい (suy đoán) > かもしれない (khả năng).",
+          "items": [
+            {
+              "key": "n4:25",
+              "position": 1,
+              "pattern": "〜はずです",
+              "meaning": "Chắc hẳn / lẽ ra phải...",
+              "formation": "Vる／Vた／Adj／N の + はずです",
+              "usage": "Phỏng đoán dựa trên lý do, căn cứ hoặc lẽ thường, mức độ tin chắc khá cao.",
+              "example_jp": "かれはもうついたはずです。",
+              "example_reading": "Kare wa mou tsuita hazu desu.",
+              "example_meaning": "Anh ấy chắc đã đến rồi."
+            },
+            {
+              "key": "n4:26",
+              "position": 2,
+              "pattern": "〜かもしれません",
+              "meaning": "Có thể / có lẽ...",
+              "formation": "Vる／Vた／Adj／N + かもしれません",
+              "usage": "Diễn tả khả năng xảy ra nhưng không chắc chắn, sắc thái dè dặt; dạng thân mật là かも.",
+              "example_jp": "あしたはあめがふるかもしれません。",
+              "example_reading": "Ashita wa ame ga furu kamo shiremasen.",
+              "example_meaning": "Ngày mai có thể trời sẽ mưa."
+            },
+            {
+              "key": "n4:27",
+              "position": 3,
+              "pattern": "〜ようです／みたいです",
+              "meaning": "Có vẻ như...",
+              "formation": "Vる／Vた／Adj／N の + ようです；N + みたいです",
+              "usage": "Suy đoán dựa trên điều quan sát, nghe thấy hoặc cảm nhận; みたい thân mật hơn よう.",
+              "example_jp": "そとはさむいようです。",
+              "example_reading": "Soto wa samui you desu.",
+              "example_meaning": "Bên ngoài có vẻ lạnh."
+            },
+            {
+              "key": "n4:28",
+              "position": 4,
+              "pattern": "〜し〜し",
+              "meaning": "Vừa... vừa... / không những... mà còn...",
+              "formation": "Câu (thể thường) + し、Câu + し",
+              "usage": "Liệt kê nhiều lý do hoặc đặc điểm cùng chiều nhau, thường dùng để giải thích hoặc nêu cảm nhận.",
+              "example_jp": "このみせはやすいし、おいしいし、よくいきます。",
+              "example_reading": "Kono mise wa yasui shi, oishii shi, yoku ikimasu.",
+              "example_meaning": "Quán này vừa rẻ vừa ngon nên tôi hay đến."
+            }
+          ]
+        },
+        {
+          "id": "n4-g8",
+          "position": 8,
+          "title": "Đề nghị, lời khuyên & nhờ vả",
+          "emoji": "🤝",
+          "tip": "Chú ý たほうがいい (nên), たらどう (gợi ý), ばいい (hỏi cách) và てくれる (ai làm cho mình).",
+          "items": [
+            {
+              "key": "n4:29",
+              "position": 1,
+              "pattern": "〜たほうがいいです",
+              "meaning": "Nên...",
+              "formation": "Vた + ほうがいいです；Vない + ほうがいいです",
+              "usage": "Đưa ra lời khuyên nên làm gì; dạng phủ định ないほうがいい khuyên không nên làm.",
+              "example_jp": "びょういんへいったほうがいいです。",
+              "example_reading": "Byouin e itta hou ga ii desu.",
+              "example_meaning": "Bạn nên đi bệnh viện."
+            },
+            {
+              "key": "n4:30",
+              "position": 2,
+              "pattern": "〜たらどうですか",
+              "meaning": "Sao bạn không...?",
+              "formation": "Vたら + どうですか",
+              "usage": "Gợi ý hoặc khuyên nhẹ nhàng, thường dùng với người ngang hàng hoặc thân thiết.",
+              "example_jp": "すこしやすんだらどうですか。",
+              "example_reading": "Sukoshi yasunda dou desu ka.",
+              "example_meaning": "Bạn nghỉ một chút thì sao?"
+            },
+            {
+              "key": "n4:31",
+              "position": 3,
+              "pattern": "〜ばいいですか",
+              "meaning": "Nên... thì tốt?",
+              "formation": "Vば + いいですか",
+              "usage": "Hỏi ý kiến hoặc hỏi cách làm tốt nhất trong tình huống cụ thể.",
+              "example_jp": "どのでんしゃにのればいいですか。",
+              "example_reading": "Dono densha ni noreba ii desu ka.",
+              "example_meaning": "Tôi nên đi chuyến tàu nào?"
+            },
+            {
+              "key": "n4:32",
+              "position": 4,
+              "pattern": "〜てくれる",
+              "meaning": "... làm cho tôi",
+              "formation": "Vて + くれる",
+              "usage": "Diễn tả người khác thực hiện hành động có lợi cho người nói hoặc người cùng phía.",
+              "example_jp": "ともだちがほんをかしてくれました。",
+              "example_reading": "Tomodachi ga hon o kashite kuremashita.",
+              "example_meaning": "Bạn tôi đã cho tôi mượn sách."
+            }
+          ]
+        },
+        {
+          "id": "n4-g9",
+          "position": 9,
+          "title": "Điều kiện, mục đích & sự cho phép",
+          "emoji": "🧭",
+          "tip": "Phân biệt と (kết quả tự nhiên), てもいい (cho phép), ように (mục đích) và まま (giữ nguyên).",
+          "items": [
+            {
+              "key": "n4:33",
+              "position": 1,
+              "pattern": "〜と（条件）",
+              "meaning": "Hễ... thì... / Nếu... thì...",
+              "formation": "V辞書形／Vない／Adj／N だ + と",
+              "usage": "Điều kiện mang tính tất yếu, thường gặp trong quy luật tự nhiên; vế sau không dùng ý chí, mệnh lệnh, lời mời.",
+              "example_jp": "このボタンをおすと、ドアがひらきます。",
+              "example_reading": "Kono botan o osu to, doa ga hirakimasu.",
+              "example_meaning": "Bấm nút này thì cửa sẽ mở."
+            },
+            {
+              "key": "n4:34",
+              "position": 2,
+              "pattern": "〜てもいいです",
+              "meaning": "Được phép...",
+              "formation": "Vて + もいいです",
+              "usage": "Xin phép hoặc cho phép làm gì đó; câu hỏi dùng てもいいですか để xin phép.",
+              "example_jp": "ここにすわってもいいですか。",
+              "example_reading": "Koko ni suwatte mo ii desu ka.",
+              "example_meaning": "Tôi ngồi đây được không?"
+            },
+            {
+              "key": "n4:35",
+              "position": 3,
+              "pattern": "〜ように",
+              "meaning": "Để / sao cho...",
+              "formation": "Vる／Vない／N の + ように",
+              "usage": "Nêu mục đích với động từ không biểu thị ý chí hoặc trạng thái mong muốn; khác ために ở chỗ không nhấn mạnh chủ ý.",
+              "example_jp": "わすれないように、メモをします。",
+              "example_reading": "Wasurenai you ni, memo o shimasu.",
+              "example_meaning": "Để không quên, tôi ghi chú lại."
+            },
+            {
+              "key": "n4:36",
+              "position": 4,
+              "pattern": "〜まま",
+              "meaning": "Giữ nguyên / để nguyên...",
+              "formation": "Vた／Vない／Adj／N の + まま",
+              "usage": "Làm hành động khác trong khi trạng thái nêu ở vế trước không đổi.",
+              "example_jp": "くつをはいたまま、へやにはいりました。",
+              "example_reading": "Kutsu o haita mama, heya ni hairimashita.",
+              "example_meaning": "Tôi đi giày nguyên vào phòng."
+            }
+          ]
+        },
+        {
+          "id": "n4-g10",
+          "position": 10,
+          "title": "Danh từ hóa & biến đổi động từ",
+          "emoji": "🧩",
+          "tip": "Dùng かた (cách làm), の (danh từ hóa), とか (liệt kê) và thể bị động られる.",
+          "items": [
+            {
+              "key": "n4:37",
+              "position": 1,
+              "pattern": "〜かた",
+              "meaning": "Cách làm...",
+              "formation": "Vます (bỏ ます) + かた",
+              "usage": "Biến động từ thành danh từ chỉ cách thức hoặc phương pháp thực hiện hành động.",
+              "example_jp": "このりょうりのつくりかたをおしえてください。",
+              "example_reading": "Kono ryouri no tsukurikata o oshiete kudasai.",
+              "example_meaning": "Hãy chỉ tôi cách làm món này."
+            },
+            {
+              "key": "n4:38",
+              "position": 2,
+              "pattern": "〜られる（受身）",
+              "meaning": "Bị...",
+              "formation": "Vられる (nhóm 1: a-i; nhóm 2: られる; する→される; くる→こられる)",
+              "usage": "Thể bị động: chịu tác động hoặc bị làm phiền bởi ai đó; cũng dùng trong văn trang trọng.",
+              "example_jp": "いぬにほえられました。",
+              "example_reading": "Inu ni hoeraremashita.",
+              "example_meaning": "Tôi bị chó sủa."
+            },
+            {
+              "key": "n4:39",
+              "position": 3,
+              "pattern": "〜とか",
+              "meaning": "... hay ... (v.v.)",
+              "formation": "N／Vる + とか",
+              "usage": "Liệt kê ví dụ không đầy đủ, sắc thái thân mật, thường nghe thấy trong hội thoại.",
+              "example_jp": "くだものとか、おかしとかをかいます。",
+              "example_reading": "Kudamono toka, okashi toka o kaimasu.",
+              "example_meaning": "Tôi mua trái cây, bánh kẹo các thứ."
+            },
+            {
+              "key": "n4:40",
+              "position": 4,
+              "pattern": "〜の（名詞化）",
+              "meaning": "Việc... / cái...",
+              "formation": "Vる／Vた／Adj + の",
+              "usage": "Danh từ hóa mệnh đề để dùng làm chủ ngữ hoặc tân ngữ, thường đi với すき, きらい, わかる.",
+              "example_jp": "わたしはえいがをみるのがすきです。",
+              "example_reading": "Watashi wa eiga o miru no ga suki desu.",
+              "example_meaning": "Tôi thích việc xem phim."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "n3",
+      "position": 3,
+      "label": "N3",
+      "name": "Trung cấp",
+      "jp": "中級",
+      "emoji": "🌳",
+      "exam": "JLPT N3",
+      "description": "Cầu nối N4–N2: lý do, điều kiện, xu hướng, truyền đạt thông tin và nhấn mạnh.",
+      "exam_note": "Trọng tâm Ngữ pháp – Đọc hiểu N3: phân biệt sắc thái nguyên nhân, điều kiện, ようになる, trích dẫn và phạm vi.",
+      "groups": [
+        {
+          "id": "n3-g1",
+          "position": 1,
+          "title": "Nguyên nhân & lý do",
+          "emoji": "🧩",
+          "tip": "ため trang trọng/khách quan; おかげで hàm ơn; せいで quy lỗi; によって tùy/biến đổi theo.",
+          "items": [
+            {
+              "key": "n3:01",
+              "position": 1,
+              "pattern": "〜ため（に）",
+              "meaning": "Vì / do... (trang trọng, khách quan)",
+              "formation": "N の／V辞書形・Vた + ため（に）",
+              "usage": "Nêu lý do khách quan, thường dùng trong văn viết. Cũng có thể chỉ mục đích: “để làm gì”.",
+              "example_jp": "かぜのため、がっこうをやすみました。",
+              "example_reading": "Kaze no tame, gakkou o yasumimashita.",
+              "example_meaning": "Vì bị cảm nên tôi nghỉ học."
+            },
+            {
+              "key": "n3:02",
+              "position": 2,
+              "pattern": "〜おかげで",
+              "meaning": "Nhờ... nên...",
+              "formation": "Vた／Nの + おかげで",
+              "usage": "Nêu lý do tích cực dẫn đến kết quả tốt, thể hiện sự biết ơn.",
+              "example_jp": "せんせいがおしえてくれたおかげで、ごうかくしました。",
+              "example_reading": "Sensei ga oshiete kureta okage de, goukaku shimashita.",
+              "example_meaning": "Nhờ thầy chỉ dạy mà tôi đã đỗ."
+            },
+            {
+              "key": "n3:03",
+              "position": 3,
+              "pattern": "〜せいで",
+              "meaning": "Tại... mà...",
+              "formation": "Vた／Nの + せいで",
+              "usage": "Nêu nguyên nhân tiêu cực dẫn đến hậu quả xấu, thường có sắc thái trách móc hoặc tiếc nuối.",
+              "example_jp": "あめのせいで、しあいがちゅうしになりました。",
+              "example_reading": "Ame no sei de, shiai ga chuushi ni narimashita.",
+              "example_meaning": "Tại trời mưa mà trận đấu bị hủy."
+            },
+            {
+              "key": "n3:04",
+              "position": 4,
+              "pattern": "〜によって",
+              "meaning": "Tùy theo / bởi...",
+              "formation": "N + によって",
+              "usage": "Diễn tả sự khác nhau tùy đối tượng, hoặc nguyên nhân/phương thức trong văn viết trang trọng.",
+              "example_jp": "ひとによってかんがえかたがちがいます。",
+              "example_reading": "Hito ni yotte kangaekata ga chigaimasu.",
+              "example_meaning": "Tùy từng người mà cách suy nghĩ khác nhau."
+            }
+          ]
+        },
+        {
+          "id": "n3-g2",
+          "position": 2,
+          "title": "Điều kiện & mức độ",
+          "emoji": "⚖️",
+          "tip": "としたら là giả định; ない限り là điều kiện cần; くらい/ほど chỉ mức độ; ほど〜ない là so sánh không bằng.",
+          "items": [
+            {
+              "key": "n3:05",
+              "position": 1,
+              "pattern": "〜としたら",
+              "meaning": "Nếu giả sử...",
+              "formation": "Câu thường + としたら",
+              "usage": "Đưa ra giả định ít chắc chắn hoặc đặt câu hỏi tưởng tượng về một tình huống.",
+              "example_jp": "もし１おくえんあったとしたら、なにをしますか。",
+              "example_reading": "Moshi ichioku en atta to shitara, nani o shimasu ka.",
+              "example_meaning": "Giả sử có 100 triệu yên, bạn sẽ làm gì?"
+            },
+            {
+              "key": "n3:06",
+              "position": 2,
+              "pattern": "〜ない限り",
+              "meaning": "Chừng nào còn không... thì...",
+              "formation": "Vない + 限り",
+              "usage": "Điều kiện cần: nếu điều kiện ở vế trước không xảy ra thì kết quả vế sau không thể xảy ra.",
+              "example_jp": "れんしゅうしないかぎり、じょうずになりません。",
+              "example_reading": "Renshuu shinai kagiri, jouzu ni narimasen.",
+              "example_meaning": "Chừng nào không luyện tập thì sẽ không giỏi lên."
+            },
+            {
+              "key": "n3:07",
+              "position": 3,
+              "pattern": "〜くらい／〜ほど",
+              "meaning": "Đến mức / khoảng...",
+              "formation": "V辞書形／N + くらい・ほど",
+              "usage": "Diễn tả mức độ cao hoặc ước lượng. ほど thường dùng cho mức độ cao hơn, trang trọng hơn.",
+              "example_jp": "あるけないくらいつかれました。",
+              "example_reading": "Arukenai kurai tsukaremashita.",
+              "example_meaning": "Tôi mệt đến mức không đi nổi."
+            },
+            {
+              "key": "n3:08",
+              "position": 4,
+              "pattern": "〜ほど〜ない",
+              "meaning": "Không... bằng...",
+              "formation": "N ほど + Adj くない",
+              "usage": "So sánh không bằng: “không đến mức/bằng N”. Tính từ い chuyển sang くない, tính từ な dùng ではない.",
+              "example_jp": "きょうはきのうほどあつくないです。",
+              "example_reading": "Kyou wa kinou hodo atsuku nai desu.",
+              "example_meaning": "Hôm nay không nóng bằng hôm qua."
+            }
+          ]
+        },
+        {
+          "id": "n3-g3",
+          "position": 3,
+          "title": "Thay đổi & xu hướng",
+          "emoji": "📈",
+          "tip": "ようになる = thay đổi thói quen/khả năng; ことになる = quyết định từ bên ngoài; ことにする = tự quyết; つつある = đang dần.",
+          "items": [
+            {
+              "key": "n3:09",
+              "position": 1,
+              "pattern": "〜ようになる",
+              "meaning": "Trở nên (có thể / đã quen)...",
+              "formation": "V辞書形／Vない + ようになる",
+              "usage": "Diễn tả sự thay đổi thói quen, khả năng hoặc tình trạng theo thời gian.",
+              "example_jp": "にほんごがはなせるようになりました。",
+              "example_reading": "Nihongo ga hanaseru you ni narimashita.",
+              "example_meaning": "Tôi đã có thể nói tiếng Nhật."
+            },
+            {
+              "key": "n3:10",
+              "position": 2,
+              "pattern": "〜ことになる",
+              "meaning": "Được quyết định là...",
+              "formation": "V辞書形／Vない + ことになる",
+              "usage": "Diễn tả kết quả do quyết định từ bên ngoài hoặc bối cảnh tập thể, không nhấn mạnh ý chí người nói.",
+              "example_jp": "らいげつかいがいにしゅっちょうすることになりました。",
+              "example_reading": "Raigetsu kaigai ni shucchou suru koto ni narimashita.",
+              "example_meaning": "Tháng sau tôi được cử đi công tác nước ngoài."
+            },
+            {
+              "key": "n3:11",
+              "position": 3,
+              "pattern": "〜ことにする",
+              "meaning": "Quyết định (tự mình)...",
+              "formation": "V辞書形／Vない + ことにする",
+              "usage": "Diễn tả quyết định do chính người nói đưa ra, nhấn mạnh ý chí cá nhân.",
+              "example_jp": "きょうからたばこをやめることにしました。",
+              "example_reading": "Kyou kara tabako o yameru koto ni shimashita.",
+              "example_meaning": "Từ hôm nay tôi quyết định bỏ thuốc lá."
+            },
+            {
+              "key": "n3:12",
+              "position": 4,
+              "pattern": "〜つつある",
+              "meaning": "Đang dần dần...",
+              "formation": "Vます (bỏ ます) + つつある",
+              "usage": "Diễn tả xu hướng thay đổi đang tiếp diễn, sắc thái văn viết/trang trọng.",
+              "example_jp": "にほんのじんこうはへりつつあります。",
+              "example_reading": "Nihon no jinkou wa heritsutsu arimasu.",
+              "example_meaning": "Dân số Nhật Bản đang dần giảm."
+            }
+          ]
+        },
+        {
+          "id": "n3-g4",
+          "position": 4,
+          "title": "Truyền đạt & ý kiến",
+          "emoji": "💬",
+          "tip": "そうだ (伝聞) dẫn lại thông tin; らしい dựa trên bằng chứng; べき là điều nên làm theo lý trí.",
+          "items": [
+            {
+              "key": "n3:13",
+              "position": 1,
+              "pattern": "〜という",
+              "meaning": "Được gọi là / nói rằng...",
+              "formation": "N／Câu + という",
+              "usage": "Dùng để đặt tên, giới thiệu tên gọi hoặc trích dẫn nội dung một cách ngắn gọn.",
+              "example_jp": "わたしはさくらというはなをしっています。",
+              "example_reading": "Watashi wa Sakura to iu hana o shitte imasu.",
+              "example_meaning": "Tôi biết một loài hoa tên là Sakura."
+            },
+            {
+              "key": "n3:14",
+              "position": 2,
+              "pattern": "〜そうだ（伝聞）",
+              "meaning": "Nghe nói rằng...",
+              "formation": "Câu thường + そうだ",
+              "usage": "Truyền đạt thông tin nghe được từ người khác hoặc nguồn tin, không khẳng định từ trải nghiệm bản thân.",
+              "example_jp": "てんきよほうによると、あしたはあめだそうです。",
+              "example_reading": "Tenki yohou ni yoru to, ashita wa ame da sou desu.",
+              "example_meaning": "Theo dự báo thời tiết, nghe nói ngày mai trời mưa."
+            },
+            {
+              "key": "n3:15",
+              "position": 3,
+              "pattern": "〜らしい",
+              "meaning": "Có vẻ như / đúng là...",
+              "formation": "Câu thường／N + らしい",
+              "usage": "Suy đoán dựa trên thông tin nghe thấy hoặc quan sát, hoặc diễn tả đúng đặc trưng của đối tượng.",
+              "example_jp": "かれはひげをそったらしいです。",
+              "example_reading": "Kare wa hige o sotta rashii desu.",
+              "example_meaning": "Có vẻ như anh ấy đã cạo râu."
+            },
+            {
+              "key": "n3:16",
+              "position": 4,
+              "pattern": "〜べき",
+              "meaning": "Nên / phải...",
+              "formation": "V辞書形 + べき",
+              "usage": "Diễn tả nghĩa vụ, điều đúng đắn nên làm theo lý trí hoặc quy tắc xã hội; するべきだ là dạng thông dụng.",
+              "example_jp": "やくそくはまもるべきです。",
+              "example_reading": "Yakusoku wa mamoru beki desu.",
+              "example_meaning": "Phải giữ lời hứa."
+            }
+          ]
+        },
+        {
+          "id": "n3-g5",
+          "position": 5,
+          "title": "Từ nối & nhấn mạnh",
+          "emoji": "✨",
+          "tip": "だけでなく〜も bổ sung; しか〜ない nhấn mạnh giới hạn; ばかり phê phán nhẹ; わけではない phủ định một phần.",
+          "items": [
+            {
+              "key": "n3:17",
+              "position": 1,
+              "pattern": "〜だけでなく〜も",
+              "meaning": "Không chỉ... mà còn...",
+              "formation": "N／Câu + だけでなく + N も",
+              "usage": "Thêm thông tin ngoài điều đã nêu, nhấn mạnh phạm vi rộng hơn.",
+              "example_jp": "かれはえいごだけでなく、ちゅうごくごもはなせます。",
+              "example_reading": "Kare wa Eigo dake de naku, Chuugokugo mo hanasemasu.",
+              "example_meaning": "Anh ấy không chỉ nói tiếng Anh mà còn nói được tiếng Trung."
+            },
+            {
+              "key": "n3:18",
+              "position": 2,
+              "pattern": "〜しか〜ない",
+              "meaning": "Chỉ... (không còn gì khác)",
+              "formation": "N + しか + Vない",
+              "usage": "Nhấn mạnh giới hạn duy nhất, thường hàm ý thiếu thốn hoặc chỉ còn đúng một thứ.",
+              "example_jp": "のこりは１００えんしかありません。",
+              "example_reading": "Nokori wa hyaku en shika arimasen.",
+              "example_meaning": "Tôi chỉ còn 100 yên."
+            },
+            {
+              "key": "n3:19",
+              "position": 3,
+              "pattern": "〜ばかり",
+              "meaning": "Toàn là / chỉ toàn...",
+              "formation": "N／Vて + ばかり",
+              "usage": "Nhấn mạnh việc gì đó lặp lại quá nhiều hoặc chiếm hầu hết, thường mang sắc thái phê phán nhẹ.",
+              "example_jp": "かれはゲームばかりしています。",
+              "example_reading": "Kare wa geemu bakari shite imasu.",
+              "example_meaning": "Anh ấy chỉ toàn chơi game."
+            },
+            {
+              "key": "n3:20",
+              "position": 4,
+              "pattern": "〜わけではない",
+              "meaning": "Không hẳn là / không có nghĩa là...",
+              "formation": "Câu thường + わけではない",
+              "usage": "Phủ định một phần, tránh kết luận tuyệt đối; thường dùng để đính chính hiểu nhầm.",
+              "example_jp": "にほんごがわからないわけではありません。",
+              "example_reading": "Nihongo ga wakaranai wake de wa arimasen.",
+              "example_meaning": "Không hẳn là tôi không hiểu tiếng Nhật."
+            }
+          ]
+        },
+        {
+          "id": "n3-g6",
+          "position": 6,
+          "title": "Mục đích, thói quen & cách nói yêu cầu",
+          "emoji": "🎯",
+          "tip": "Phân biệt ようにする (cố gắng theo thói quen), ことにしている (tự đặt quy tắc) và ように言う (bảo ai làm).",
+          "items": [
+            {
+              "key": "n3:21",
+              "position": 1,
+              "pattern": "〜ようにする",
+              "meaning": "Cố gắng / tập làm...",
+              "formation": "Vる／Vない + ようにする",
+              "usage": "Nỗ lực tạo thói quen hoặc cố gắng thực hiện/không thực hiện hành động đều đặn.",
+              "example_jp": "まいにちはやくねるようにしています。",
+              "example_reading": "Mainichi hayaku neru you ni shite imasu.",
+              "example_meaning": "Tôi đang cố gắng đi ngủ sớm mỗi ngày."
+            },
+            {
+              "key": "n3:22",
+              "position": 2,
+              "pattern": "〜ことにしている",
+              "meaning": "Có thói quen / tự quy định...",
+              "formation": "Vる／Vない + ことにしている",
+              "usage": "Diễn tả thói quen hoặc quy tắc cá nhân do chính mình quyết định và duy trì.",
+              "example_jp": "あさごはんをたべることにしています。",
+              "example_reading": "Asagohan o taberu koto ni shite imasu.",
+              "example_meaning": "Tôi luôn có thói quen ăn sáng."
+            },
+            {
+              "key": "n3:23",
+              "position": 3,
+              "pattern": "〜ように言う／頼む",
+              "meaning": "Bảo / nhờ ai làm gì",
+              "formation": "Vる／Vない + ように言う・頼む",
+              "usage": "Truyền đạt yêu cầu, chỉ dẫn hoặc lời nhờ đến người khác; hành động trong ように thường do người được nói thực hiện.",
+              "example_jp": "せんせいはわたしにしずかにするようにいいました。",
+              "example_reading": "Sensei wa watashi ni shizuka ni suru you ni iimashita.",
+              "example_meaning": "Thầy bảo tôi giữ yên lặng."
+            },
+            {
+              "key": "n3:24",
+              "position": 4,
+              "pattern": "〜ようがない",
+              "meaning": "Không có cách nào để...",
+              "formation": "Vます (bỏ ます) + ようがない",
+              "usage": "Nhấn mạnh không tồn tại phương pháp, khả năng hay cách thức nào để thực hiện hành động.",
+              "example_jp": "パスポートがないので、ひこうきにのりようがありません。",
+              "example_reading": "Pasupooto ga nai node, hikouki ni noriyou ga arimasen.",
+              "example_meaning": "Vì không có hộ chiếu nên không có cách nào lên máy bay được."
+            }
+          ]
+        },
+        {
+          "id": "n3-g7",
+          "position": 7,
+          "title": "Đánh giá & sắc thái phủ định",
+          "emoji": "⚖️",
+          "tip": "Chú ý わけだ (thảo nào), わけにはいかない (không thể vì hoàn cảnh) và phủ định kép ないことはない.",
+          "items": [
+            {
+              "key": "n3:25",
+              "position": 1,
+              "pattern": "〜わけだ",
+              "meaning": "Thì ra là / đương nhiên là...",
+              "formation": "Câu thường／Adjな + わけだ",
+              "usage": "Rút ra kết luận đương nhiên từ tình hình trước đó; thường dùng khi vừa hiểu ra lý do (“thảo nào”).",
+              "example_jp": "かれは１０ねんにほんにすんでいたので、にほんごがじょうずなわけです。",
+              "example_reading": "Kare wa juunen Nihon ni sunde ita node, Nihongo ga jouzu na wake desu.",
+              "example_meaning": "Anh ấy từng sống ở Nhật 10 năm nên giỏi tiếng Nhật là đương nhiên."
+            },
+            {
+              "key": "n3:26",
+              "position": 2,
+              "pattern": "〜わけにはいかない",
+              "meaning": "Không thể... (vì ràng buộc)",
+              "formation": "Vる + わけにはいかない",
+              "usage": "Không thể làm dù bản thân muốn, do ràng buộc về đạo lý, trách nhiệm hoặc hoàn cảnh.",
+              "example_jp": "あしたはしけんがあるので、あそぶわけにはいきません。",
+              "example_reading": "Ashita wa shiken ga aru node, asobu wake ni wa ikimasen.",
+              "example_meaning": "Ngày mai có kỳ thi nên tôi không thể đi chơi được."
+            },
+            {
+              "key": "n3:27",
+              "position": 3,
+              "pattern": "〜にすぎない",
+              "meaning": "Chỉ là / chẳng qua là...",
+              "formation": "N／Vる + にすぎない",
+              "usage": "Nhấn mạnh sự việc chỉ ở mức nhỏ, không đáng kể hoặc không hơn gì; dùng để đánh giá thấp hoặc trấn an.",
+              "example_jp": "これはただのうわさにすぎません。",
+              "example_reading": "Kore wa tada no uwasa ni sugimasen.",
+              "example_meaning": "Đây chẳng qua chỉ là tin đồn."
+            },
+            {
+              "key": "n3:28",
+              "position": 4,
+              "pattern": "〜ないことはない",
+              "meaning": "Không phải là không...",
+              "formation": "Vない + ことはない",
+              "usage": "Phủ định kép: thừa nhận có khả năng nhưng hàm ý còn điều kiện hoặc không thật nhiệt tình.",
+              "example_jp": "いきたくないことはないですが、いまはいそがしいです。",
+              "example_reading": "Ikitakunai koto wa nai desu ga, ima wa isogashii desu.",
+              "example_meaning": "Không phải là tôi không muốn đi, nhưng hiện giờ tôi bận."
+            }
+          ]
+        },
+        {
+          "id": "n3-g8",
+          "position": 8,
+          "title": "Quan hệ, so sánh & mức độ",
+          "emoji": "📐",
+          "tip": "Nắm ば〜ほど (càng... càng), さえ〜ば (chỉ cần) và だらけ (toàn là) để diễn tả mức độ.",
+          "items": [
+            {
+              "key": "n3:29",
+              "position": 1,
+              "pattern": "〜ば〜ほど",
+              "meaning": "Càng... càng...",
+              "formation": "Vば + Vるほど／Adjければ + Adjいほど／Adjなれば + なほど",
+              "usage": "Vế sau tăng theo mức độ vế trước; cùng một động từ hoặc tính từ được lặp lại ở hai vế.",
+              "example_jp": "れんしゅうすればするほど、じょうずになります。",
+              "example_reading": "Renshuu sureba suru hodo, jouzu ni narimasu.",
+              "example_meaning": "Càng luyện tập càng giỏi lên."
+            },
+            {
+              "key": "n3:30",
+              "position": 2,
+              "pattern": "〜さえ〜ば",
+              "meaning": "Chỉ cần... là đủ",
+              "formation": "N + さえ + Vば／Adjければ",
+              "usage": "Nêu điều kiện tối thiểu; chỉ cần thỏa điều kiện đó thì kết quả mong muốn sẽ xảy ra.",
+              "example_jp": "おかねさえあれば、なんでもかえます。",
+              "example_reading": "Okane sae areba, nan demo kaemasu.",
+              "example_meaning": "Chỉ cần có tiền là cái gì cũng mua được."
+            },
+            {
+              "key": "n3:31",
+              "position": 3,
+              "pattern": "〜かわりに",
+              "meaning": "Thay vì / thay cho...",
+              "formation": "Vる／N の + かわりに",
+              "usage": "Thay thế một việc hoặc đồ vật bằng việc/đồ vật khác; cũng dùng để nói sự đổi lại, bù lại.",
+              "example_jp": "あさごはんのかわりに、パンをたべました。",
+              "example_reading": "Asagohan no kawari ni, pan o tabemashita.",
+              "example_meaning": "Thay vì ăn sáng, tôi đã ăn bánh mì."
+            },
+            {
+              "key": "n3:32",
+              "position": 4,
+              "pattern": "〜だらけ",
+              "meaning": "Đầy... / toàn là...",
+              "formation": "N + だらけ",
+              "usage": "Nhấn mạnh có rất nhiều thứ gì đó (thường không mong muốn) phủ đầy hoặc chiếm hết.",
+              "example_jp": "へやはほこりだらけです。",
+              "example_reading": "Heya wa hokori darake desu.",
+              "example_meaning": "Căn phòng đầy bụi."
+            }
+          ]
+        },
+        {
+          "id": "n3-g9",
+          "position": 9,
+          "title": "Thời gian & trình tự",
+          "emoji": "⏳",
+          "tip": "Phân biệt たびに (mỗi lần), うちに (tranh thủ lúc), までに (trước hạn) và て以来 (kể từ khi).",
+          "items": [
+            {
+              "key": "n3:33",
+              "position": 1,
+              "pattern": "〜たびに",
+              "meaning": "Mỗi khi...",
+              "formation": "Vる／N の + たびに",
+              "usage": "Hành động ở vế sau luôn lặp lại mỗi lần hành động ở vế trước xảy ra.",
+              "example_jp": "にほんへいくたびに、おみやげをかいます。",
+              "example_reading": "Nihon e iku tabi ni, omiyage o kaimasu.",
+              "example_meaning": "Mỗi lần đi Nhật, tôi đều mua quà lưu niệm."
+            },
+            {
+              "key": "n3:34",
+              "position": 2,
+              "pattern": "〜うちに",
+              "meaning": "Trong lúc / tranh thủ khi...",
+              "formation": "Vている／Vない／Adj／N の + うちに",
+              "usage": "Làm gì trong khoảng thời gian trạng thái chưa thay đổi; cũng dùng khi thay đổi diễn ra vô thức.",
+              "example_jp": "あついうちに、たべてください。",
+              "example_reading": "Atsui uchi ni, tabete kudasai.",
+              "example_meaning": "Hãy ăn đi trong lúc còn nóng."
+            },
+            {
+              "key": "n3:35",
+              "position": 3,
+              "pattern": "〜までに",
+              "meaning": "Trước khi / chậm nhất là...",
+              "formation": "Vる／N + までに",
+              "usage": "Nêu thời hạn hoàn tất hành động; khác まで (mốc kết thúc của quá trình kéo dài).",
+              "example_jp": "げつようびまでにレポートをだします。",
+              "example_reading": "Getsuyoubi made ni repooto o dashimasu.",
+              "example_meaning": "Tôi sẽ nộp báo cáo trước thứ Hai."
+            },
+            {
+              "key": "n3:36",
+              "position": 4,
+              "pattern": "〜て以来",
+              "meaning": "Kể từ khi...",
+              "formation": "Vて + 以来",
+              "usage": "Trạng thái hoặc hành động kéo dài liên tục từ một mốc trong quá khứ đến hiện tại.",
+              "example_jp": "にほんへきて以来、にほんごをべんきょうしています。",
+              "example_reading": "Nihon e kite irai, Nihongo o benkyou shite imasu.",
+              "example_meaning": "Kể từ khi đến Nhật, tôi vẫn học tiếng Nhật."
+            }
+          ]
+        },
+        {
+          "id": "n3-g10",
+          "position": 10,
+          "title": "Quan điểm, phạm vi & bối cảnh",
+          "emoji": "🌐",
+          "tip": "Chú ý にとって (góc nhìn), として (tư cách), に対して (đối tượng hướng tới) và において (trang trọng).",
+          "items": [
+            {
+              "key": "n3:37",
+              "position": 1,
+              "pattern": "〜にとって",
+              "meaning": "Đối với... (góc nhìn)",
+              "formation": "N + にとって",
+              "usage": "Đứng sau danh từ chỉ người hoặc tổ chức, nêu góc nhìn, lập trường dùng để đánh giá.",
+              "example_jp": "わたしにとって、かぞくがいちばんです。",
+              "example_reading": "Watashi ni totte, kazoku ga ichiban desu.",
+              "example_meaning": "Đối với tôi, gia đình là quan trọng nhất."
+            },
+            {
+              "key": "n3:38",
+              "position": 2,
+              "pattern": "〜として",
+              "meaning": "Với tư cách là / như là...",
+              "formation": "N + として",
+              "usage": "Nêu tư cách, vai trò, tiêu chuẩn hoặc lập trường của đối tượng.",
+              "example_jp": "かれはりゅうがくせいとしてにほんにきています。",
+              "example_reading": "Kare wa ryuugakusei to shite Nihon ni kite imasu.",
+              "example_meaning": "Anh ấy đến Nhật với tư cách du học sinh."
+            },
+            {
+              "key": "n3:39",
+              "position": 3,
+              "pattern": "〜に対して",
+              "meaning": "Đối với / ngược lại...",
+              "formation": "N + に対して",
+              "usage": "Nêu đối tượng hướng tới của thái độ, hành động; cũng dùng để đối chiếu tương phản giữa hai vế.",
+              "example_jp": "かれはべんきょうに対してまじめです。",
+              "example_reading": "Kare wa benkyou ni taishite majime desu.",
+              "example_meaning": "Anh ấy nghiêm túc đối với việc học."
+            },
+            {
+              "key": "n3:40",
+              "position": 4,
+              "pattern": "〜において",
+              "meaning": "Tại / trong (văn trang trọng)",
+              "formation": "N + において",
+              "usage": "Cách nói trang trọng của で, chỉ địa điểm, thời gian hoặc lĩnh vực diễn ra sự việc.",
+              "example_jp": "かいぎはおおさかにおいておこなわれます。",
+              "example_reading": "Kaigi wa Oosaka ni oite okonawaremasu.",
+              "example_meaning": "Hội nghị sẽ được tổ chức tại Osaka."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "n2",
+      "position": 4,
+      "label": "N2",
+      "name": "Trung cao cấp",
+      "jp": "中上級",
+      "emoji": "🏔️",
+      "exam": "JLPT N2",
+      "description": "Mẫu câu văn viết và hội thoại nâng cao: quan hệ, nghịch lý, tâm lý, đánh giá và phạm vi.",
+      "exam_note": "Trọng tâm Ngữ pháp – Đọc hiểu N2: nhận diện sắc thái, mẫu câu ghép, diễn đạt lại ý và cấu trúc trang trọng.",
+      "groups": [
+        {
+          "id": "n2-g1",
+          "position": 1,
+          "title": "Quan hệ & so sánh",
+          "emoji": "🔍",
+          "tip": "に比べて so sánh trực tiếp; に限らず mở rộng phạm vi; に応じて thay đổi theo; に限る là lựa chọn tốt nhất.",
+          "items": [
+            {
+              "key": "n2:01",
+              "position": 1,
+              "pattern": "〜に比べて",
+              "meaning": "So với...",
+              "formation": "N + に比べて",
+              "usage": "So sánh hai đối tượng, thường dùng trong thuyết trình, báo cáo hoặc văn viết.",
+              "example_jp": "ことしはきょねんにくらべてあついです。",
+              "example_reading": "Kotoshi wa kyonen ni kurabete atsui desu.",
+              "example_meaning": "Năm nay nóng hơn so với năm ngoái."
+            },
+            {
+              "key": "n2:02",
+              "position": 2,
+              "pattern": "〜に限らず",
+              "meaning": "Không chỉ giới hạn ở...",
+              "formation": "N + に限らず",
+              "usage": "Diễn tả phạm vi rộng hơn đối tượng được nêu, thường đi với も ở vế sau.",
+              "example_jp": "このイベントはにほんじんにかぎらず、がいこくじんもさんかできます。",
+              "example_reading": "Kono ibento wa Nihonjin ni kagirazu, gaikokujin mo sanka dekimasu.",
+              "example_meaning": "Sự kiện này không chỉ giới hạn ở người Nhật, người nước ngoài cũng có thể tham gia."
+            },
+            {
+              "key": "n2:03",
+              "position": 3,
+              "pattern": "〜に応じて",
+              "meaning": "Tùy theo / ứng với...",
+              "formation": "N + に応じて",
+              "usage": "Thay đổi hoặc xử lý phù hợp với từng đối tượng, điều kiện, tình huống.",
+              "example_jp": "のうりょくにおうじてしごとをくばります。",
+              "example_reading": "Nouryoku ni oujite shigoto o kubarimasu.",
+              "example_meaning": "Chúng tôi phân công công việc tùy theo năng lực."
+            },
+            {
+              "key": "n2:04",
+              "position": 4,
+              "pattern": "〜に限る",
+              "meaning": "Tốt nhất là / chỉ có... mới...",
+              "formation": "V辞書形／N + に限る",
+              "usage": "Đưa ra lựa chọn tốt nhất trong một tình huống cụ thể.",
+              "example_jp": "つかれたときは、はやくねるにかぎります。",
+              "example_reading": "Tsukareta toki wa, hayaku neru ni kagirimasu.",
+              "example_meaning": "Khi mệt thì tốt nhất là ngủ sớm."
+            }
+          ]
+        },
+        {
+          "id": "n2-g2",
+          "position": 2,
+          "title": "Nhượng bộ & nghịch lý",
+          "emoji": "↩️",
+          "tip": "ものの và にもかかわらず đều là “tuy... nhưng”; どころか phủ định mạnh hơn; からといって ngăn suy luận máy móc.",
+          "items": [
+            {
+              "key": "n2:05",
+              "position": 1,
+              "pattern": "〜ものの",
+              "meaning": "Tuy... nhưng...",
+              "formation": "Câu thường + ものの",
+              "usage": "Thừa nhận một sự thật nhưng kết quả thực tế không như mong đợi; sắc thái văn viết.",
+              "example_jp": "くすりをのんだものの、よくなりませんでした。",
+              "example_reading": "Kusuri o nonda mono no, yoku narimasen deshita.",
+              "example_meaning": "Tôi đã uống thuốc tuy vậy vẫn không khỏi."
+            },
+            {
+              "key": "n2:06",
+              "position": 2,
+              "pattern": "〜にもかかわらず",
+              "meaning": "Mặc dù... vẫn...",
+              "formation": "N／Câu thường + にもかかわらず",
+              "usage": "Nhượng bộ mạnh, trang trọng; nhấn mạnh kết quả trái ngược rõ rệt với điều đã nêu.",
+              "example_jp": "あめにもかかわらず、しあいはおこなわれました。",
+              "example_reading": "Ame ni mo kakawarazu, shiai wa okonawaremashita.",
+              "example_meaning": "Mặc dù trời mưa, trận đấu vẫn được tổ chức."
+            },
+            {
+              "key": "n2:07",
+              "position": 3,
+              "pattern": "〜どころか",
+              "meaning": "Đừng nói là... mà còn...",
+              "formation": "N／Câu thường + どころか",
+              "usage": "Phủ định điều nhỏ hơn để nhấn mạnh điều ngược lại còn lớn hơn hoặc ở mức cao hơn.",
+              "example_jp": "かんじはよめるどころか、ひらがなもむずかしいです。",
+              "example_reading": "Kanji wa yomeru dokoroka, hiragana mo muzukashii desu.",
+              "example_meaning": "Đừng nói là đọc được Kanji, đến Hiragana cũng khó."
+            },
+            {
+              "key": "n2:08",
+              "position": 4,
+              "pattern": "〜からといって",
+              "meaning": "Không phải vì... mà...",
+              "formation": "Câu thường + からといって",
+              "usage": "Ngăn suy luận máy móc từ một lý do; thường đi với phủ định hoặc とは限らない.",
+              "example_jp": "ねだんがたかいからといって、かならずいいとはかぎりません。",
+              "example_reading": "Nedan ga takai kara to itte, kanarazu ii to wa kagirimasen.",
+              "example_meaning": "Không phải vì giá đắt mà nhất định là tốt."
+            }
+          ]
+        },
+        {
+          "id": "n2-g3",
+          "position": 3,
+          "title": "Tâm lý & xu hướng",
+          "emoji": "💭",
+          "tip": "がち nghiêng về tiêu cực; 気味 là hơi có dấu hiệu; っぽい mang đặc điểm; がる dùng cho cảm xúc người khác.",
+          "items": [
+            {
+              "key": "n2:09",
+              "position": 1,
+              "pattern": "〜がち",
+              "meaning": "Hay / thường bị...",
+              "formation": "Vます (bỏ ます)／N + がち",
+              "usage": "Diễn tả xu hướng thường xuyên xảy ra, thường mang nghĩa tiêu cực hoặc không mong muốn.",
+              "example_jp": "こどものころはびょうきがちでした。",
+              "example_reading": "Kodomo no koro wa byouki gachi deshita.",
+              "example_meaning": "Hồi nhỏ tôi hay bị ốm."
+            },
+            {
+              "key": "n2:10",
+              "position": 2,
+              "pattern": "〜気味",
+              "meaning": "Có vẻ hơi bị...",
+              "formation": "N／Vます (bỏ ます) + 気味",
+              "usage": "Diễn tả cảm giác hơi có xu hướng nào đó, mức độ nhẹ và thường tiêu cực.",
+              "example_jp": "さいきん、しごとでつかれぎみです。",
+              "example_reading": "Saikin, shigoto de tsukaregimi desu.",
+              "example_meaning": "Dạo này tôi hơi mệt vì công việc."
+            },
+            {
+              "key": "n2:11",
+              "position": 3,
+              "pattern": "〜っぽい",
+              "meaning": "Trông / mang tính...",
+              "formation": "N／Vます (bỏ ます)／Aい (bỏ い) + っぽい",
+              "usage": "Diễn tả đặc điểm giống như... hoặc xu hướng dễ bị tác động theo hướng nào đó.",
+              "example_jp": "このふくはこどもっぽいですね。",
+              "example_reading": "Kono fuku wa kodomoppoi desu ne.",
+              "example_meaning": "Bộ quần áo này trông trẻ con nhỉ."
+            },
+            {
+              "key": "n2:12",
+              "position": 4,
+              "pattern": "〜がる",
+              "meaning": "Tỏ ra / có vẻ (cảm xúc người khác)",
+              "formation": "Aい (bỏ い)／Aな + がる",
+              "usage": "Diễn tả cảm xúc hoặc thái độ của người khác mà người nói quan sát được; không dùng cho chính mình.",
+              "example_jp": "いもうとはこわがっています。",
+              "example_reading": "Imouto wa kowagatte imasu.",
+              "example_meaning": "Em gái tôi đang tỏ vẻ sợ hãi."
+            }
+          ]
+        },
+        {
+          "id": "n2-g4",
+          "position": 4,
+          "title": "Nhấn mạnh & đánh giá",
+          "emoji": "🎯",
+          "tip": "ざるを得ない là buộc phải; に違いない là suy đoán chắc chắn; にほかならない nhấn mạnh bản chất; はもちろん bổ sung điều hiển nhiên.",
+          "items": [
+            {
+              "key": "n2:13",
+              "position": 1,
+              "pattern": "〜ざるを得ない",
+              "meaning": "Không thể không... / buộc phải...",
+              "formation": "Vない (bỏ ない; する→せ) + ざるを得ない",
+              "usage": "Diễn tả việc buộc phải làm dù không muốn, do hoàn cảnh hoặc quy tắc.",
+              "example_jp": "しごとだから、しゅっちょうせざるをえません。",
+              "example_reading": "Shigoto dakara, shucchou sezaru o emasen.",
+              "example_meaning": "Vì là công việc nên tôi buộc phải đi công tác."
+            },
+            {
+              "key": "n2:14",
+              "position": 2,
+              "pattern": "〜に違いない",
+              "meaning": "Chắc chắn là...",
+              "formation": "N／Câu thường + に違いない",
+              "usage": "Suy đoán mạnh mẽ dựa trên căn cứ, gần như chắc chắn.",
+              "example_jp": "あのひとがもんだいをといたにちがいありません。",
+              "example_reading": "Ano hito ga mondai o toita ni chigai arimasen.",
+              "example_meaning": "Chắc chắn người đó đã giải được bài toán."
+            },
+            {
+              "key": "n2:15",
+              "position": 3,
+              "pattern": "〜にほかならない",
+              "meaning": "Chính là / không gì khác ngoài...",
+              "formation": "N + にほかならない",
+              "usage": "Nhấn mạnh nguyên nhân hoặc bản chất duy nhất, văn trang trọng.",
+              "example_jp": "このせいこうは、みんなのどりょくのたまものにほかなりません。",
+              "example_reading": "Kono seikou wa, minna no doryoku no tamamono ni hoka narimasen.",
+              "example_meaning": "Thành công này chính là thành quả của nỗ lực mọi người."
+            },
+            {
+              "key": "n2:16",
+              "position": 4,
+              "pattern": "〜はもちろん",
+              "meaning": "Tất nhiên là... (còn nhiều hơn thế)",
+              "formation": "N + はもちろん",
+              "usage": "Nêu một điều hiển nhiên, thường theo sau bằng “còn... cũng...” để mở rộng.",
+              "example_jp": "かれはにほんごはもちろん、えいごもはなせます。",
+              "example_reading": "Kare wa Nihongo wa mochiron, Eigo mo hanasemasu.",
+              "example_meaning": "Tất nhiên anh ấy nói được tiếng Nhật, tiếng Anh cũng nói được."
+            }
+          ]
+        },
+        {
+          "id": "n2-g5",
+          "position": 5,
+          "title": "Trang trọng & văn viết",
+          "emoji": "📄",
+          "tip": "に伴って (kéo theo), をめぐって (xoay quanh tranh luận), にわたって (trải dài), ものだ (quy luật/lời khuyên).",
+          "items": [
+            {
+              "key": "n2:17",
+              "position": 1,
+              "pattern": "〜に伴って",
+              "meaning": "Kéo theo / cùng với...",
+              "formation": "N／V辞書形 + に伴って",
+              "usage": "Diễn tả một thay đổi kéo theo thay đổi khác, văn viết trang trọng.",
+              "example_jp": "けいざいのはってんにともない、くらしもかわりました。",
+              "example_reading": "Keizai no hatten ni tomonai, kurashi mo kawarimashita.",
+              "example_meaning": "Cùng với sự phát triển kinh tế, đời sống cũng thay đổi."
+            },
+            {
+              "key": "n2:18",
+              "position": 2,
+              "pattern": "〜をめぐって",
+              "meaning": "Xoay quanh...",
+              "formation": "N + をめぐって",
+              "usage": "Diễn tả tranh luận, xung đột hoặc ý kiến khác nhau xoay quanh một vấn đề.",
+              "example_jp": "あたらしいきそくをめぐって、いけんがわかれています。",
+              "example_reading": "Atarashii kisoku o megutte, iken ga wakarete imasu.",
+              "example_meaning": "Ý kiến đang chia rẽ xoay quanh quy định mới."
+            },
+            {
+              "key": "n2:19",
+              "position": 3,
+              "pattern": "〜にわたって",
+              "meaning": "Kéo dài / trải rộng suốt...",
+              "formation": "N + にわたって",
+              "usage": "Diễn tả phạm vi thời gian, không gian hoặc lĩnh vực rộng lớn.",
+              "example_jp": "かいぎは３じかんにわたっておこなわれました。",
+              "example_reading": "Kaigi wa san jikan ni watatte okonawaremashita.",
+              "example_meaning": "Cuộc họp diễn ra suốt 3 tiếng."
+            },
+            {
+              "key": "n2:20",
+              "position": 4,
+              "pattern": "〜ものだ",
+              "meaning": "Vốn là / nên là...",
+              "formation": "V辞書形／Vた + ものだ",
+              "usage": "Diễn tả quy luật tự nhiên, lời khuyên xã hội hoặc hồi ức “đã từng...”. Sắc thái trang trọng, già dặn.",
+              "example_jp": "ひとはだれでもまちがえるものだ。",
+              "example_reading": "Hito wa dare demo machigaeru mono da.",
+              "example_meaning": "Con người ai cũng mắc lỗi mà."
+            }
+          ]
+        },
+        {
+          "id": "n2-g6",
+          "position": 6,
+          "title": "Cơ sở, phương hướng & tương phản",
+          "emoji": "📏",
+          "tip": "Phân biệt に基づいて (dựa trên), に沿って (theo sát), に反して (trái với) và に加えて (thêm vào).",
+          "items": [
+            {
+              "key": "n2:21",
+              "position": 1,
+              "pattern": "〜に基づいて",
+              "meaning": "Dựa trên...",
+              "formation": "N + に基づいて",
+              "usage": "Lấy điều gì đó làm căn cứ, chuẩn mực để thực hiện hành động; dùng trong văn viết, trang trọng.",
+              "example_jp": "じっさいのデータに基づいて、ほうこくします。",
+              "example_reading": "Jissai no deeta ni motozuite, houkoku shimasu.",
+              "example_meaning": "Tôi báo cáo dựa trên dữ liệu thực tế."
+            },
+            {
+              "key": "n2:22",
+              "position": 2,
+              "pattern": "〜に沿って",
+              "meaning": "Dọc theo / theo sát...",
+              "formation": "N + に沿って",
+              "usage": "Làm theo đường hướng, kế hoạch, mong muốn hoặc chạy dọc theo tuyến đường.",
+              "example_jp": "このみちにそって、あるいていきましょう。",
+              "example_reading": "Kono michi ni sotte, aruite ikimashou.",
+              "example_meaning": "Hãy đi bộ dọc theo con đường này."
+            },
+            {
+              "key": "n2:23",
+              "position": 3,
+              "pattern": "〜に反して",
+              "meaning": "Trái với / ngược lại với...",
+              "formation": "N + に反して",
+              "usage": "Kết quả trái ngược với điều được dự đoán, kỳ vọng, quy định hoặc lẽ thường.",
+              "example_jp": "きたいに反して、しあいはまけました。",
+              "example_reading": "Kitai ni hanshite, shiai wa makemashita.",
+              "example_meaning": "Trái với kỳ vọng, trận đấu đã thua."
+            },
+            {
+              "key": "n2:24",
+              "position": 4,
+              "pattern": "〜に加えて",
+              "meaning": "Thêm vào đó / ngoài... còn...",
+              "formation": "N + に加えて",
+              "usage": "Bổ sung thêm một yếu tố khác bên cạnh điều đã nêu; vế sau thường có も.",
+              "example_jp": "かれはえいごにくわえて、フランスごもはなせます。",
+              "example_reading": "Kare wa Eigo ni kuwae te, Furansugo mo hanasemasu.",
+              "example_meaning": "Anh ấy ngoài tiếng Anh còn nói được tiếng Pháp."
+            }
+          ]
+        },
+        {
+          "id": "n2-g7",
+          "position": 7,
+          "title": "Giới hạn, phủ định một phần & tương phản",
+          "emoji": "🚧",
+          "tip": "Chú ý sắc thái: とは限らない (không nhất thiết), はおろか (chưa nói đến), ばかりか (không chỉ) và くせに (mà lại).",
+          "items": [
+            {
+              "key": "n2:25",
+              "position": 1,
+              "pattern": "〜とは限らない",
+              "meaning": "Không nhất thiết là...",
+              "formation": "Câu thường + とは限らない",
+              "usage": "Phủ định một kết luận tuyệt đối, ngụ ý vẫn có ngoại lệ.",
+              "example_jp": "たかいものがいつもいいとはかぎりません。",
+              "example_reading": "Takai mono ga itsumo ii to wa kagirimasen.",
+              "example_meaning": "Đồ đắt không phải lúc nào cũng tốt."
+            },
+            {
+              "key": "n2:26",
+              "position": 2,
+              "pattern": "〜はおろか",
+              "meaning": "Chưa nói đến... (ngay cả... cũng không)",
+              "formation": "N + はおろか + Câu phủ định",
+              "usage": "Nêu ví dụ nhẹ hơn cũng không làm được để nhấn mạnh điều nặng hơn càng không thể; vế sau thường phủ định.",
+              "example_jp": "かんじはおろか、ひらがなもかけません。",
+              "example_reading": "Kanji wa oroka, hiragana mo kakemasen.",
+              "example_meaning": "Chưa nói đến Kanji, ngay cả Hiragana tôi cũng không viết được."
+            },
+            {
+              "key": "n2:27",
+              "position": 3,
+              "pattern": "〜ばかりか",
+              "meaning": "Không chỉ... mà còn...",
+              "formation": "N／Câu thường + ばかりか",
+              "usage": "Bổ sung thêm điều ở mức độ cao hơn, thường hàm ý ngạc nhiên; vế sau có thể khẳng định hoặc phủ định.",
+              "example_jp": "かれはえいごばかりか、にほんごもぺらぺらです。",
+              "example_reading": "Kare wa Eigo bakari ka, Nihongo mo perapera desu.",
+              "example_meaning": "Không chỉ tiếng Anh, tiếng Nhật của anh ấy cũng trôi chảy."
+            },
+            {
+              "key": "n2:28",
+              "position": 4,
+              "pattern": "〜くせに",
+              "meaning": "Mặc dù... mà lại...",
+              "formation": "Câu thường／N の + くせに",
+              "usage": "Phê phán, bất bình khi vế sau không tương xứng với vế trước; chủ ngữ thường là người thứ ba.",
+              "example_jp": "しらないくせに、しったふりをしています。",
+              "example_reading": "Shiranai kuse ni, shitta furi o shite imasu.",
+              "example_meaning": "Không biết mà lại làm ra vẻ đã biết."
+            }
+          ]
+        },
+        {
+          "id": "n2-g8",
+          "position": 8,
+          "title": "Cảm xúc mạnh & mức độ",
+          "emoji": "🔥",
+          "tip": "Phân biệt てたまらない, てしょうがない, てならない (cảm xúc mạnh) và どころではない (không phải lúc).",
+          "items": [
+            {
+              "key": "n2:29",
+              "position": 1,
+              "pattern": "〜てたまらない",
+              "meaning": "... vô cùng / không chịu được",
+              "formation": "Vて／Adjくて／Adjで + たまらない",
+              "usage": "Diễn tả cảm giác hoặc ham muốn rất mạnh mẽ, khó kìm nén.",
+              "example_jp": "あつくてたまりません。",
+              "example_reading": "Atsukute tamarimasen.",
+              "example_meaning": "Nóng không chịu được."
+            },
+            {
+              "key": "n2:30",
+              "position": 2,
+              "pattern": "〜てしょうがない",
+              "meaning": "... hết sức / rất...",
+              "formation": "Vて／Adjくて／Adjで + しょうがない",
+              "usage": "Nhấn mạnh cảm xúc tự nhiên cứ xuất hiện, không kiểm soát được; văn nói.",
+              "example_jp": "あのかわいいいぬにあいたくてしょうがないです。",
+              "example_reading": "Ano kawaii inu ni aitakute shougai nai desu.",
+              "example_meaning": "Tôi nhớ con chó đáng yêu kia đến phát điên lên được."
+            },
+            {
+              "key": "n2:31",
+              "position": 3,
+              "pattern": "〜てならない",
+              "meaning": "Cứ thấy... không nguôi",
+              "formation": "Vて／Adjくて／Adjで + ならない",
+              "usage": "Cảm xúc tự nhiên trỗi dậy mạnh mẽ, thường là lo lắng, tiếc nuối hoặc thắc mắc.",
+              "example_jp": "あのじけんがふしぎでなりません。",
+              "example_reading": "Ano jiken ga fushigi de narimasen.",
+              "example_meaning": "Tôi cứ thấy sự việc đó thật khó hiểu."
+            },
+            {
+              "key": "n2:32",
+              "position": 4,
+              "pattern": "〜どころではない",
+              "meaning": "Không phải lúc để...",
+              "formation": "Vる／N + どころではない",
+              "usage": "Hoàn cảnh hiện tại khiến không thể nghĩ đến hoặc thực hiện việc gì đó.",
+              "example_jp": "いそがしくて、りょこうどころではありません。",
+              "example_reading": "Isogashikute, ryokou dokoro de wa arimasen.",
+              "example_meaning": "Bận đến mức chẳng còn tâm trí đi du lịch."
+            }
+          ]
+        },
+        {
+          "id": "n2-g9",
+          "position": 9,
+          "title": "Mục đích, cơ hội & kết quả",
+          "emoji": "🎯",
+          "tip": "Chú ý に際して/にあたって (nhân dịp trang trọng), た上で (sau khi rồi mới) và 末に (sau cùng thì).",
+          "items": [
+            {
+              "key": "n2:33",
+              "position": 1,
+              "pattern": "〜に際して",
+              "meaning": "Nhân dịp / khi...",
+              "formation": "Vる／N + に際して",
+              "usage": "Dùng trong văn trang trọng, chỉ thời điểm thực hiện một việc quan trọng.",
+              "example_jp": "にゅうがくするにさいして、いろいろなじゅんびをしました。",
+              "example_reading": "Nyuugaku suru ni saishite, iroiro na junbi o shimashita.",
+              "example_meaning": "Nhân dịp nhập học, tôi đã chuẩn bị nhiều thứ."
+            },
+            {
+              "key": "n2:34",
+              "position": 2,
+              "pattern": "〜にあたって",
+              "meaning": "Khi / nhân dịp...",
+              "formation": "Vる／N + にあたって",
+              "usage": "Nhấn mạnh thời điểm bắt đầu công việc quan trọng, sắc thái trang trọng và trang nghiêm.",
+              "example_jp": "しんせいかつをはじめるにあたって、へやをそうじしました。",
+              "example_reading": "Shin seikatsu o hajimeru ni atatte, heya o souji shimashita.",
+              "example_meaning": "Khi bắt đầu cuộc sống mới, tôi đã dọn phòng."
+            },
+            {
+              "key": "n2:35",
+              "position": 3,
+              "pattern": "〜た上で",
+              "meaning": "Sau khi đã... rồi mới...",
+              "formation": "Vた + 上で",
+              "usage": "Thực hiện vế sau sau khi đã làm xong và xác nhận kỹ vế trước.",
+              "example_jp": "せんせいとそうだんしたうえで、きめましょう。",
+              "example_reading": "Sensei to soudan shita ue de, kimemashou.",
+              "example_meaning": "Sau khi bàn bạc với giáo viên rồi hãy quyết định."
+            },
+            {
+              "key": "n2:36",
+              "position": 4,
+              "pattern": "〜末に",
+              "meaning": "Sau cùng / cuối cùng thì...",
+              "formation": "Vた／N の + 末に",
+              "usage": "Sau một quá trình dài hoặc khó khăn, cuối cùng đạt được kết quả.",
+              "example_jp": "ながいかいぎのすえに、けつろんがでました。",
+              "example_reading": "Nagai kaigi no sue ni, ketsuron ga demashita.",
+              "example_meaning": "Sau cuộc họp dài, cuối cùng đã có kết luận."
+            }
+          ]
+        },
+        {
+          "id": "n2-g10",
+          "position": 10,
+          "title": "Thái độ, điều kiện & bổ sung",
+          "emoji": "🌟",
+          "tip": "Phân biệt だけあって (xứng đáng), わりに (không tương xứng), からこそ (chính vì) và を問わず (bất kể).",
+          "items": [
+            {
+              "key": "n2:37",
+              "position": 1,
+              "pattern": "〜だけあって",
+              "meaning": "Quả nhiên / xứng đáng là...",
+              "formation": "Câu thường／N + だけあって",
+              "usage": "Kết quả tương xứng với thân phận, công sức hoặc đánh giá trước đó; thường mang sắc thái khen ngợi.",
+              "example_jp": "さすがプロだけあって、しごとがはやいです。",
+              "example_reading": "Sasuga puro dake atte, shigoto ga hayai desu.",
+              "example_meaning": "Đúng là dân chuyên nghiệp, làm việc nhanh thật."
+            },
+            {
+              "key": "n2:38",
+              "position": 2,
+              "pattern": "〜わりに（は）",
+              "meaning": "So với... thì... / tương đối...",
+              "formation": "Câu thường／N の + わりに",
+              "usage": "Kết quả không tương xứng với mức độ hoặc tính chất dự kiến từ vế trước.",
+              "example_jp": "このほんはやすいわりに、とてもおもしろいです。",
+              "example_reading": "Kono hon wa yasui wari ni, totemo omoshiroi desu.",
+              "example_meaning": "Cuốn sách này so với giá rẻ thì rất hay."
+            },
+            {
+              "key": "n2:39",
+              "position": 3,
+              "pattern": "〜からこそ",
+              "meaning": "Chính vì... nên...",
+              "formation": "Câu thường + からこそ",
+              "usage": "Nhấn mạnh nguyên nhân quyết định, giải thích lý do đặc biệt đằng sau hành động.",
+              "example_jp": "あなたをしんじているからこそ、はっきりいいます。",
+              "example_reading": "Anata o shinjite iru kara koso, hakkiri iimasu.",
+              "example_meaning": "Chính vì tin bạn nên tôi mới nói thẳng."
+            },
+            {
+              "key": "n2:40",
+              "position": 4,
+              "pattern": "〜を問わず",
+              "meaning": "Bất kể... / không phân biệt...",
+              "formation": "N + を問わず",
+              "usage": "Nêu phạm vi áp dụng không bị giới hạn bởi yếu tố đó (tuổi tác, giới tính, thời tiết...).",
+              "example_jp": "このしあいはねんれいをとわず、だれでもさんかできます。",
+              "example_reading": "Kono shiai wa nenrei o towazu, dare demo sanka dekimasu.",
+              "example_meaning": "Cuộc thi này bất kể tuổi tác, ai cũng có thể tham gia."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "n1",
+      "position": 5,
+      "label": "N1",
+      "name": "Cao cấp",
+      "jp": "上級",
+      "emoji": "👑",
+      "exam": "JLPT N1",
+      "description": "Cấu trúc logic phức tạp, nhượng bộ mạnh, phạm vi – giới hạn, đánh giá và văn phong trang trọng.",
+      "exam_note": "Trọng tâm Ngữ pháp – Đọc hiểu N1: mẫu câu ít gặp trong hội thoại, sắc thái trang trọng, logic nguyên nhân – nhượng bộ và thành ngữ.",
+      "groups": [
+        {
+          "id": "n1-g1",
+          "position": 1,
+          "title": "Logic & nguyên nhân",
+          "emoji": "🧠",
+          "tip": "Phân biệt とあって (lý do đặc biệt), 拍子に (nhân lúc), ゆえに (lý do trang trọng), だけに (chính vì nên càng).",
+          "items": [
+            {
+              "key": "n1:01",
+              "position": 1,
+              "pattern": "〜とあって",
+              "meaning": "Vì là... nên...",
+              "formation": "Câu thường／N + とあって",
+              "usage": "Nêu lý do đặc biệt dẫn đến kết quả tất yếu, thường dùng trong báo chí, văn viết.",
+              "example_jp": "れんきゅうとあって、えきはひとでいっぱいだ。",
+              "example_reading": "Renkyuu to atte, eki wa hito de ippai da.",
+              "example_meaning": "Vì là kỳ nghỉ dài nên nhà ga đông nghẹt người."
+            },
+            {
+              "key": "n1:02",
+              "position": 2,
+              "pattern": "〜拍子に",
+              "meaning": "Nhân lúc / đà...",
+              "formation": "Vた + 拍子に",
+              "usage": "Nhân một hành động hoặc khoảnh khắc xảy ra, gây ra kết quả ngoài ý muốn.",
+              "example_jp": "たちあがったひょうしに、コップをこわしてしまった。",
+              "example_reading": "Tachiagatta hyoushi ni, koppu o kowashite shimatta.",
+              "example_meaning": "Đang lúc đứng dậy, tôi lỡ làm vỡ cái cốc."
+            },
+            {
+              "key": "n1:03",
+              "position": 3,
+              "pattern": "〜ゆえに",
+              "meaning": "Vì... nên...",
+              "formation": "Câu thường／N + ゆえに",
+              "usage": "Nêu lý do theo văn phong trang trọng, lập luận hoặc văn viết; ゆえの đứng trước danh từ.",
+              "example_jp": "じょうけんをみたしていないゆえに、しんせいはきょひされた。",
+              "example_reading": "Jouken o mitashite inai yue ni, shinsei wa kyohi sareta.",
+              "example_meaning": "Vì không đáp ứng điều kiện nên đơn đăng ký đã bị từ chối."
+            },
+            {
+              "key": "n1:04",
+              "position": 4,
+              "pattern": "〜だけに",
+              "meaning": "Chính vì... nên càng...",
+              "formation": "Câu thường／N + だけに",
+              "usage": "Vì có đặc điểm/điều kiện đó nên kết quả hoặc hệ quả càng trở nên rõ rệt hơn.",
+              "example_jp": "きたいされていただけに、しっぱいのしょうげきはおおきかった。",
+              "example_reading": "Kitai sarete ita dake ni, shippai no shougeki wa ookikatta.",
+              "example_meaning": "Chính vì được kỳ vọng nên cú sốc thất bại càng lớn."
+            }
+          ]
+        },
+        {
+          "id": "n1-g2",
+          "position": 2,
+          "title": "Nhượng bộ & tương phản",
+          "emoji": "🔁",
+          "tip": "とはいえ thừa nhận rồi bổ sung; にも増して so sánh hơn; をよそに làm ngơ; ながらも tuy... nhưng.",
+          "items": [
+            {
+              "key": "n1:05",
+              "position": 1,
+              "pattern": "〜とはいえ",
+              "meaning": "Dù là... nhưng...",
+              "formation": "Câu thường／N + とはいえ",
+              "usage": "Thừa nhận một sự thật nhưng bổ sung ý tương phản hoặc giới hạn; văn viết.",
+              "example_jp": "はるとはいえ、あさはまださむい。",
+              "example_reading": "Haru to wa ie, asa wa mada samui.",
+              "example_meaning": "Dù đã là mùa xuân, buổi sáng vẫn còn lạnh."
+            },
+            {
+              "key": "n1:06",
+              "position": 2,
+              "pattern": "〜にも増して",
+              "meaning": "Hơn cả...",
+              "formation": "N + にも増して",
+              "usage": "So sánh mức độ cao hơn rõ rệt so với đối tượng được nêu, sắc thái trang trọng.",
+              "example_jp": "きょねんにもまして、ことしのなつはあつい。",
+              "example_reading": "Kyonen ni mo mashite, kotoshi no natsu wa atsui.",
+              "example_meaning": "Năm nay mùa hè nóng hơn cả năm ngoái."
+            },
+            {
+              "key": "n1:07",
+              "position": 3,
+              "pattern": "〜をよそに",
+              "meaning": "Bất chấp / mặc kệ...",
+              "formation": "N + をよそに",
+              "usage": "Làm ngơ một tình huống, thường thể hiện thái độ không quan tâm hoặc bị phê phán nhẹ.",
+              "example_jp": "しゅういのけいこくをよそに、かれはつりをつづけた。",
+              "example_reading": "Shuui no keikoku o yoso ni, kare wa tsuri o tsuzuketa.",
+              "example_meaning": "Bất chấp sự cảnh báo xung quanh, anh ấy vẫn tiếp tục đi câu."
+            },
+            {
+              "key": "n1:08",
+              "position": 4,
+              "pattern": "〜ながらも",
+              "meaning": "Tuy... nhưng...",
+              "formation": "Vます (bỏ ます)／Aい／N + ながらも",
+              "usage": "Nhượng bộ văn viết, thể hiện hai vế tương phản; thường dùng với tính từ hoặc trạng thái.",
+              "example_jp": "ちいさながらも、わたしのへやはあかるいです。",
+              "example_reading": "Chiisai nagara mo, watashi no heya wa akarui desu.",
+              "example_meaning": "Căn phòng của tôi tuy nhỏ nhưng sáng sủa."
+            }
+          ]
+        },
+        {
+          "id": "n1-g3",
+          "position": 3,
+          "title": "Phạm vi & giới hạn",
+          "emoji": "📏",
+          "tip": "を皮切りに (khởi đầu chuỗi), に至るまで (đến tận), ならでは (chỉ riêng), たりとも〜ない (dù chỉ... cũng không).",
+          "items": [
+            {
+              "key": "n1:09",
+              "position": 1,
+              "pattern": "〜を皮切りに",
+              "meaning": "Bắt đầu từ... rồi lan rộng",
+              "formation": "N + を皮切りに",
+              "usage": "Sự kiện đầu tiên mở đầu cho một chuỗi sự kiện tương tự tiếp theo.",
+              "example_jp": "かれはとうきょうをかわきりに、ぜんこくでコンサートをひらいた。",
+              "example_reading": "Kare wa Toukyou o kawakiri ni, zenkoku de konsaato o hiraita.",
+              "example_meaning": "Bắt đầu từ Tokyo, anh ấy đã tổ chức concert trên toàn quốc."
+            },
+            {
+              "key": "n1:10",
+              "position": 2,
+              "pattern": "〜に至るまで",
+              "meaning": "Đến tận / cho đến cả...",
+              "formation": "N + に至るまで",
+              "usage": "Nhấn mạnh phạm vi rất rộng, bao gồm cả những chi tiết nhỏ nhất.",
+              "example_jp": "こどもにいたるまで、だれもがそのえいがをしっていた。",
+              "example_reading": "Kodomo ni itaru made, dare mo ga sono eiga o shitte ita.",
+              "example_meaning": "Đến cả trẻ con, ai cũng biết bộ phim đó."
+            },
+            {
+              "key": "n1:11",
+              "position": 3,
+              "pattern": "〜ならでは",
+              "meaning": "Chỉ có... mới có",
+              "formation": "N + ならでは（の）",
+              "usage": "Diễn tả đặc điểm độc đáo chỉ riêng đối tượng đó mới có.",
+              "example_jp": "これはにほんならではのぶんかです。",
+              "example_reading": "Kore wa Nihon narade wa no bunka desu.",
+              "example_meaning": "Đây là nét văn hóa chỉ riêng Nhật Bản mới có."
+            },
+            {
+              "key": "n1:12",
+              "position": 4,
+              "pattern": "〜たりとも〜ない",
+              "meaning": "Dù chỉ... cũng không...",
+              "formation": "N (số lượng nhỏ) + たりとも + Vない",
+              "usage": "Nhấn mạnh không được phép hoặc không thể dù chỉ một chút, một đơn vị nhỏ nhất.",
+              "example_jp": "いちにちたりともむだにできない。",
+              "example_reading": "Ichi nichi tari tomo muda ni dekinai.",
+              "example_meaning": "Một ngày cũng không thể lãng phí."
+            }
+          ]
+        },
+        {
+          "id": "n1-g4",
+          "position": 4,
+          "title": "Đánh giá & thái độ",
+          "emoji": "🧭",
+          "tip": "ずにはいられない không thể kìm được; かねない nguy cơ; かねる khó có thể; に足る đáng để.",
+          "items": [
+            {
+              "key": "n1:13",
+              "position": 1,
+              "pattern": "〜ずにはいられない",
+              "meaning": "Không thể không...",
+              "formation": "Vない (bỏ ない; する→せ) + ずにはいられない",
+              "usage": "Cảm xúc hoặc hành động bộc phát tự nhiên, không thể kìm nén được.",
+              "example_jp": "おかしくて、わらわずにはいられない。",
+              "example_reading": "Okashikute, warawazu ni wa irarenai.",
+              "example_meaning": "Buồn cười quá, không thể không cười."
+            },
+            {
+              "key": "n1:14",
+              "position": 2,
+              "pattern": "〜かねない",
+              "meaning": "Có thể sẽ / có nguy cơ...",
+              "formation": "Vます (bỏ ます) + かねない",
+              "usage": "Diễn tả khả năng xảy ra kết quả tiêu cực nếu tình huống tiếp diễn.",
+              "example_jp": "そんなにスピードをだすと、じこをおこしかねない。",
+              "example_reading": "Sonna ni supiido o dasu to, jiko o okoshikane nai.",
+              "example_meaning": "Chạy nhanh như vậy có thể gây ra tai nạn đấy."
+            },
+            {
+              "key": "n1:15",
+              "position": 3,
+              "pattern": "〜かねる",
+              "meaning": "Khó có thể / không thể...",
+              "formation": "Vます (bỏ ます) + かねる",
+              "usage": "Từ chối hoặc không thể đáp ứng vì lý do lịch sự, khách quan hoặc thẩm quyền.",
+              "example_jp": "そのぶぶんはわたしではおこたえしかねます。",
+              "example_reading": "Sono bubun wa watashi de wa okotae shikanemasu.",
+              "example_meaning": "Phần đó tôi khó có thể trả lời được."
+            },
+            {
+              "key": "n1:16",
+              "position": 4,
+              "pattern": "〜に足る",
+              "meaning": "Đáng để / đủ để...",
+              "formation": "V辞書形／N + に足る",
+              "usage": "Đánh giá một đối tượng đủ tiêu chuẩn, đủ giá trị để làm gì.",
+              "example_jp": "このほんはいちどよむにたるりっぱなさくひんだ。",
+              "example_reading": "Kono hon wa ichido yomu ni taru rippa na sakuhin da.",
+              "example_meaning": "Cuốn sách này là tác phẩm xuất sắc đáng để đọc một lần."
+            }
+          ]
+        },
+        {
+          "id": "n1-g5",
+          "position": 5,
+          "title": "Thành ngữ & văn phong trang trọng",
+          "emoji": "🏛️",
+          "tip": "をものともせず (bất chấp khó khăn), あっての (nhờ có... mới có), ならいざしらず (nếu là... còn chấp nhận được), であれ〜であれ (dù... hay...).",
+          "items": [
+            {
+              "key": "n1:17",
+              "position": 1,
+              "pattern": "〜をものともせず",
+              "meaning": "Bất chấp / không màng...",
+              "formation": "N + をものともせず",
+              "usage": "Không để khó khăn hoặc phản đối ngăn cản, thường dùng để ca ngợi.",
+              "example_jp": "あめをものともせず、かれらはしあいをつづけた。",
+              "example_reading": "Ame o mono to mo sezu, karera wa shiai o tsuzuketa.",
+              "example_meaning": "Bất chấp trời mưa, họ vẫn tiếp tục trận đấu."
+            },
+            {
+              "key": "n1:18",
+              "position": 2,
+              "pattern": "〜あっての",
+              "meaning": "Vì có... mới có...",
+              "formation": "N + あっての + N",
+              "usage": "Nhấn mạnh vế sau tồn tại hay thành công là nhờ vế trước.",
+              "example_jp": "おきゃくさまあってのしごとです。",
+              "example_reading": "Okyakusama atte no shigoto desu.",
+              "example_meaning": "Công việc này có được là nhờ khách hàng."
+            },
+            {
+              "key": "n1:19",
+              "position": 3,
+              "pattern": "〜ならいざしらず",
+              "meaning": "Nếu là... thì còn chấp nhận được (nhưng...)",
+              "formation": "N／Câu thường + ならいざしらず",
+              "usage": "Đưa ra trường hợp ngoại lệ có thể hiểu được, để nhấn mạnh trường hợp hiện tại thì không.",
+              "example_jp": "ひまならいざしらず、いまはてつだえない。",
+              "example_reading": "Hima nara izashirazu, ima wa tetsudaenai.",
+              "example_meaning": "Nếu rảnh thì còn chấp nhận được, còn bây giờ tôi không thể giúp được."
+            },
+            {
+              "key": "n1:20",
+              "position": 4,
+              "pattern": "〜であれ〜であれ",
+              "meaning": "Dù là... hay là...",
+              "formation": "N + であれ N + であれ",
+              "usage": "Diễn tả dù rơi vào trường hợp nào thì kết luận vẫn không thay đổi; văn viết trang trọng.",
+              "example_jp": "ゆうめいであれ、むめいであれ、だれでもルールをまもるべきだ。",
+              "example_reading": "Yuumei de are, mumei de are, dare demo ruuru o mamoru beki da.",
+              "example_meaning": "Dù nổi tiếng hay vô danh, ai cũng phải tuân thủ quy tắc."
+            }
+          ]
+        },
+        {
+          "id": "n1-g6",
+          "position": 6,
+          "title": "Cảm xúc cực độ & đánh giá",
+          "emoji": "💥",
+          "tip": "Phân biệt 限りだ (cảm xúc), 極まりない (cực đoan, thường tiêu cực), の至り (trang trọng) và この上ない.",
+          "items": [
+            {
+              "key": "n1:21",
+              "position": 1,
+              "pattern": "〜限りだ",
+              "meaning": "... vô cùng / hết sức...",
+              "formation": "Adjい／Adjな／N の + 限りだ",
+              "usage": "Nhấn mạnh cảm xúc mạnh mẽ của người nói; văn nói trang trọng, thường đi với cảm xúc như うれしい, 残念.",
+              "example_jp": "みなさんにあえて、うれしいかぎりです。",
+              "example_reading": "Minasan ni aete, ureshii kagiri desu.",
+              "example_meaning": "Được gặp mọi người, tôi vui vô cùng."
+            },
+            {
+              "key": "n1:22",
+              "position": 2,
+              "pattern": "〜極まりない",
+              "meaning": "... cực kỳ / vô cùng...",
+              "formation": "Adjな／N + 極まりない",
+              "usage": "Nhấn mạnh mức độ cực đoan, thường dùng với đánh giá tiêu cực; khác 極まる chỉ dùng ở cuối câu.",
+              "example_jp": "かれのたいどはしつれいきわまりない。",
+              "example_reading": "Kare no taido wa shitsurei kiwamarinai.",
+              "example_meaning": "Thái độ của anh ta vô cùng bất lịch sự."
+            },
+            {
+              "key": "n1:23",
+              "position": 3,
+              "pattern": "〜の至りだ",
+              "meaning": "... vô cùng / hết mực...",
+              "formation": "N + の至りだ",
+              "usage": "Diễn tả cảm xúc cao nhất, dùng trong văn trang trọng, thường với vinh dự, ngượng ngùng hoặc cảm kích.",
+              "example_jp": "このようなしょうをいただけて、こうえいのいたりです。",
+              "example_reading": "Kono you na shou o itadakete, kouei no itari desu.",
+              "example_meaning": "Được nhận giải thưởng như vậy, tôi vô cùng vinh dự."
+            },
+            {
+              "key": "n1:24",
+              "position": 4,
+              "pattern": "〜この上ない",
+              "meaning": "... vô cùng / không gì hơn...",
+              "formation": "N／Adj + この上ない",
+              "usage": "Nhấn mạnh mức độ tốt đẹp hoặc cảm giác đạt đến đỉnh cao, không thể hơn được.",
+              "example_jp": "しあいは、このうえないけっかでした。",
+              "example_reading": "Shiai wa, kono ue nai kekka deshita.",
+              "example_meaning": "Trận đấu đã có kết quả tốt đẹp vô cùng."
+            }
+          ]
+        },
+        {
+          "id": "n1-g7",
+          "position": 7,
+          "title": "Thái độ, hành vi & phán xét",
+          "emoji": "⚡",
+          "tip": "Chú ý まじき (trái thân phận), べからず (cấm), んばかり (như sắp) và を禁じ得ない (không kìm được).",
+          "items": [
+            {
+              "key": "n1:25",
+              "position": 1,
+              "pattern": "〜まじき",
+              "meaning": "... không được phép (trái thân phận)",
+              "formation": "Vる／N + まじき (+ N)",
+              "usage": "Phê phán hành vi không thể chấp nhận đối với thân phận, nghề nghiệp của đối tượng; văn viết trang trọng.",
+              "example_jp": "せんせいにあるまじきこうどうです。",
+              "example_reading": "Sensei ni aru majiki koudou desu.",
+              "example_meaning": "Đó là hành vi không được phép đối với một giáo viên."
+            },
+            {
+              "key": "n1:26",
+              "position": 2,
+              "pattern": "〜べからず",
+              "meaning": "Không được... / cấm...",
+              "formation": "V辞書形 + べからず",
+              "usage": "Lời cấm đoán trang trọng, thường xuất hiện trên biển báo, nội quy.",
+              "example_jp": "ここにごみをすてるべからず。",
+              "example_reading": "Koko ni gomi o suteru bekarazu.",
+              "example_meaning": "Cấm đổ rác ở đây."
+            },
+            {
+              "key": "n1:27",
+              "position": 3,
+              "pattern": "〜んばかりに",
+              "meaning": "Như thể sắp... / gần như...",
+              "formation": "Vない (bỏ ない) + んばかりに",
+              "usage": "Diễn tả trạng thái gần như sắp xảy ra hoặc thái độ như thể sắp làm gì; thường đi với 今にも.",
+              "example_jp": "かのじょはこえをあげてなきださんばかりでした。",
+              "example_reading": "Kanojo wa koe o agete nakidasan bakari deshita.",
+              "example_meaning": "Cô ấy như thể sắp òa khóc."
+            },
+            {
+              "key": "n1:28",
+              "position": 4,
+              "pattern": "〜を禁じ得ない",
+              "meaning": "Không thể không... / không khỏi...",
+              "formation": "N + を禁じ得ない",
+              "usage": "Không thể kìm nén được cảm xúc tự nhiên trước một sự việc; văn viết trang trọng.",
+              "example_jp": "そんなじけんをきいて、いかりをきんじえない。",
+              "example_reading": "Sonna jiken o kiite, ikari o kinjienai.",
+              "example_meaning": "Nghe sự việc như vậy, tôi không khỏi tức giận."
+            }
+          ]
+        },
+        {
+          "id": "n1-g8",
+          "position": 8,
+          "title": "Trạng thái, xu hướng & phạm vi",
+          "emoji": "🌊",
+          "tip": "Phân biệt ずくめ (toàn là, thường tích cực), めく (thoáng), じみる (giống) và まみれ (dính đầy).",
+          "items": [
+            {
+              "key": "n1:29",
+              "position": 1,
+              "pattern": "〜ずくめ",
+              "meaning": "Toàn là / toàn một màu...",
+              "formation": "N + ずくめ",
+              "usage": "Diễn tả toàn là một loại sự việc, thường mang nghĩa tích cực (いいことずくめ).",
+              "example_jp": "きょうは、いいことずくめのいちにちでした。",
+              "example_reading": "Kyou wa, ii koto zukume no ichinichi deshita.",
+              "example_meaning": "Hôm nay là một ngày toàn chuyện tốt."
+            },
+            {
+              "key": "n1:30",
+              "position": 2,
+              "pattern": "〜めく",
+              "meaning": "Thoáng... / mang vẻ...",
+              "formation": "N + めく",
+              "usage": "Trở nên hoặc có dấu hiệu của một trạng thái; thường dùng với yếu tố tự nhiên, không khí.",
+              "example_jp": "はるめいたかぜがふいてきました。",
+              "example_reading": "Haru meita kaze ga fuite kimashita.",
+              "example_meaning": "Gió thoáng hơi xuân đã thổi đến."
+            },
+            {
+              "key": "n1:31",
+              "position": 3,
+              "pattern": "〜じみる",
+              "meaning": "Thoáng... / giống...",
+              "formation": "N + じみる",
+              "usage": "Mang dáng dấp hoặc tính chất của điều gì đó, thường không mong đợi hoặc hơi tiêu cực.",
+              "example_jp": "おじさんじみたふくをきていますね。",
+              "example_reading": "Ojisan jimita fuku o kite imasu ne.",
+              "example_meaning": "Bạn đang mặc bộ đồ trông như mấy ông chú vậy nhỉ."
+            },
+            {
+              "key": "n1:32",
+              "position": 4,
+              "pattern": "〜まみれ",
+              "meaning": "Đầy / dính đầy...",
+              "formation": "N + まみれ",
+              "usage": "Đầy rẫy thứ gì đó bẩn hoặc khó chịu bám trên người/vật; thường là chất lỏng, bụi, máu...",
+              "example_jp": "あせまみれになってはしりました。",
+              "example_reading": "Ase mamire ni natte hashirimashita.",
+              "example_meaning": "Tôi chạy mà đầy mồ hôi."
+            }
+          ]
+        },
+        {
+          "id": "n1-g9",
+          "position": 9,
+          "title": "Tình thế, hành động bất khả kháng",
+          "emoji": "🧗",
+          "tip": "Nắm を余儀なくされる (buộc phải), に忍びない (không nỡ), に難くない (dễ...) và が最後 (một khi đã...).",
+          "items": [
+            {
+              "key": "n1:33",
+              "position": 1,
+              "pattern": "〜を余儀なくされる",
+              "meaning": "Buộc phải... / đành phải...",
+              "formation": "N + を余儀なくされる",
+              "usage": "Bị hoàn cảnh bên ngoài ép buộc phải làm điều không mong muốn; văn viết, thường tiêu cực.",
+              "example_jp": "あめのため、しあいはちゅうしをよぎなくされました。",
+              "example_reading": "Ame no tame, shiai wa chuushi o yogi naku saremashita.",
+              "example_meaning": "Vì trời mưa, trận đấu buộc phải tạm dừng."
+            },
+            {
+              "key": "n1:34",
+              "position": 2,
+              "pattern": "〜に忍びない",
+              "meaning": "Không nỡ... / khó lòng...",
+              "formation": "Vる + に忍びない",
+              "usage": "Cảm thấy không đành lòng khi phải làm điều gì đó.",
+              "example_jp": "こんなにきれいなはなをすてるにしのびない。",
+              "example_reading": "Konna ni kirei na hana o suteru ni shinobinai.",
+              "example_meaning": "Không nỡ vứt bỏ những bông hoa đẹp thế này."
+            },
+            {
+              "key": "n1:35",
+              "position": 3,
+              "pattern": "〜に難くない",
+              "meaning": "Không khó để... / dễ dàng...",
+              "formation": "Vる + に難くない",
+              "usage": "Diễn tả việc gì đó dễ dàng về mặt tinh thần, thường là dễ tưởng tượng hoặc dễ thông cảm.",
+              "example_jp": "かれのくるしみは、かんがえるにかたくない。",
+              "example_reading": "Kare no kurushimi wa kangaeru ni katakunai.",
+              "example_meaning": "Nỗi đau khổ của anh ấy thì không khó để tưởng tượng."
+            },
+            {
+              "key": "n1:36",
+              "position": 4,
+              "pattern": "〜が最後",
+              "meaning": "Một khi đã... thì coi như...",
+              "formation": "Vた + が最後",
+              "usage": "Một khi việc gì đã xảy ra thì nhất định dẫn đến kết quả không thể đảo ngược, thường tiêu cực.",
+              "example_jp": "あのほんをよんだがさいご、ねむれなくなりました。",
+              "example_reading": "Ano hon o yonda ga saigo, nemurenaku narimashita.",
+              "example_meaning": "Đã lỡ đọc cuốn sách đó là coi như không ngủ được nữa."
+            }
+          ]
+        },
+        {
+          "id": "n1-g10",
+          "position": 10,
+          "title": "Thời điểm, điều kiện & mục đích",
+          "emoji": "⏱️",
+          "tip": "Phân biệt や否や／が早いか (ngay lập tức), か〜ないかのうちに (vừa mới/chưa xong) và んがために (nhằm).",
+          "items": [
+            {
+              "key": "n1:37",
+              "position": 1,
+              "pattern": "〜や否や",
+              "meaning": "Vừa mới... thì ngay...",
+              "formation": "Vる + や否や",
+              "usage": "Vế sau diễn ra gần như ngay lập tức sau vế trước; văn viết, trang trọng.",
+              "example_jp": "ドアがあくやいなや、こどもたちがかけだしました。",
+              "example_reading": "Doa ga aku ya ina ya, kodomotachi ga kakedashimashita.",
+              "example_meaning": "Cửa vừa mở là bọn trẻ ùa chạy ra ngay."
+            },
+            {
+              "key": "n1:38",
+              "position": 2,
+              "pattern": "〜が早いか",
+              "meaning": "Vừa... là ngay...",
+              "formation": "Vる + が早いか",
+              "usage": "Nhấn mạnh tốc độ tức thì, hai hành động gần như diễn ra đồng thời.",
+              "example_jp": "ベルがなるがはやいか、がくせいたちはきょうしつをでました。",
+              "example_reading": "Beru ga naru ga hayai ka, gakuseitachi wa kyoushitsu o demashita.",
+              "example_meaning": "Chuông vừa reo là học sinh ùa khỏi lớp ngay."
+            },
+            {
+              "key": "n1:39",
+              "position": 3,
+              "pattern": "〜か〜ないかのうちに",
+              "meaning": "Vừa mới... chưa xong thì đã...",
+              "formation": "Vる + か + Vない + かのうちに",
+              "usage": "Một hành động vừa xong hoặc chưa xong thì hành động khác đã xảy ra; nhấn mạnh thời gian cực ngắn.",
+              "example_jp": "こどもはごはんをたべたかたべないかのうちに、ねてしまいました。",
+              "example_reading": "Kodomo wa gohan o tabeta ka tabenai ka no uchi ni, nete shimaimashita.",
+              "example_meaning": "Đứa trẻ vừa ăn cơm chưa xong đã ngủ thiếp đi."
+            },
+            {
+              "key": "n1:40",
+              "position": 4,
+              "pattern": "〜んがために",
+              "meaning": "Để / nhằm...",
+              "formation": "Vない (bỏ ない) + んがために",
+              "usage": "Nhấn mạnh mục đích với ý chí mạnh mẽ; văn viết, trang trọng.",
+              "example_jp": "かれはにほんごをまなばんがために、にほんへいきました。",
+              "example_reading": "Kare wa Nihongo o manaban ga tame ni, Nihon e ikimashita.",
+              "example_meaning": "Anh ấy đến Nhật nhằm học tiếng Nhật."
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

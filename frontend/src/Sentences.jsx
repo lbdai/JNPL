@@ -304,7 +304,7 @@ export default function Sentences() {
             <div>
               <h1>Học cấu trúc câu N5 → N1</h1>
               <p>
-                100 mẫu ngữ pháp theo chương trình JLPT — xem cấu tạo, cách dùng, ví dụ và
+                {totalItems} mẫu ngữ pháp theo chương trình JLPT — xem cấu tạo, cách dùng, ví dụ và
                 đánh dấu mẫu câu bé đã nhớ.
               </p>
             </div>

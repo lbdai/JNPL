@@ -15,7 +15,7 @@ JPNL là ứng dụng web giúp người mới học tiếng Nhật theo lộ tr
 - Năm trận Boss theo từng chặng 5 buổi.
 - Trò chơi từ vựng và hoạt động nhập vai.
 - Học bảng chữ cái tại `/kana`: Hiragana, Katakana và 100 chữ Kanji N5 với thẻ học, bảng chữ, luyện tập trắc nghiệm và phát âm.
-- Học cấu trúc câu / ngữ pháp tại `/sentences` (hoặc `/grammar`): 100 mẫu câu JLPT N5 → N1 (20 mẫu/cấp độ) với thẻ học, danh sách theo nhóm, luyện tập trắc nghiệm và phát âm.
+- Học cấu trúc câu / ngữ pháp tại `/sentences` (hoặc `/grammar`): 200 mẫu câu JLPT N5 → N1 (40 mẫu/cấp độ) với thẻ học, danh sách theo nhóm, luyện tập trắc nghiệm và phát âm.
 - Hệ thống điểm kinh nghiệm, cấp độ, huy hiệu và bảng tổng hợp điểm theo từng tài khoản (`/api/score`).
 
 ## 2. Công nghệ và kiến trúc
@@ -42,7 +42,8 @@ JPNL/
 │   ├── curriculum_n5.py    # Dữ liệu giáo trình N5 bổ sung
 │   ├── bosses.py           # Cấu hình Boss
 │   ├── kana.py             # Dữ liệu Hiragana, Katakana, Kanji N5 và helper
-│   ├── sentences.py        # 100 mẫu câu ngữ pháp JLPT N5–N1 và helper
+│   ├── sentences.py        # Helper đọc dữ liệu cấu trúc câu N5–N1 từ database
+│   ├── sentence_seed.json  # Snapshot khởi tạo 200 mẫu câu (chỉ nạp khi bảng trống)
 │   ├── roleplay.py         # Kịch bản nhập vai
 │   └── requirements.txt    # Thư viện Python
 ├── frontend/
@@ -199,7 +200,7 @@ Các route bên dưới (trừ nhóm `/api/auth/*`) đều yêu cầu header `Au
 | `GET` | `/api/kana` | Dữ liệu Hiragana và Katakana theo nhóm |
 | `GET` | `/api/kanji` | 100 chữ Kanji N5 theo 10 nhóm chủ đề |
 | `GET` / `POST` | `/api/kana/progress` | Đọc/cập nhật trạng thái đã nhớ của chữ Kana/Kanji và cộng điểm |
-| `GET` | `/api/sentences` | 100 mẫu câu N5–N1 theo cấp độ, nhóm và trạng thái đã nhớ |
+| `GET` | `/api/sentences` | 200 mẫu câu N5–N1 theo cấp độ, nhóm và trạng thái đã nhớ |
 | `GET` / `POST` | `/api/sentences/progress` | Đọc/cập nhật trạng thái đã nhớ của mẫu câu và cộng điểm |
 
 Các API ghi nhận điểm đều tính điểm ở phía server; xem mục 11 để biết luật điểm và huy hiệu.
@@ -250,12 +251,13 @@ Khóa không hợp lệ trả `404`. Bảng `kana_progress` được tạo tự 
 
 Trang `/sentences` (và đường dẫn tương đương `/grammar`, kể cả đường dẫn con) là trang React độc lập (`frontend/src/Sentences.jsx`, style trong `frontend/src/sentences.css`) được gắn từ `frontend/src/index.jsx`. Trang yêu cầu đăng nhập; nếu chưa có token hoặc phiên hết hạn, trang hiển thị thẻ **“Bé cần đăng nhập”** kèm liên kết về trang chủ.
 
-Nội dung học (dữ liệu trong `backend/sentences.py`):
+Nội dung học (lưu trong database, các bảng `sentence_levels`, `sentence_groups`, `sentence_patterns`; `backend/sentences.py` chỉ đọc dữ liệu từ DB):
 
-- 5 cấp độ JLPT: **N5, N4, N3, N2, N1**. Mỗi cấp độ có 20 mẫu câu (tổng 100), chia thành 5 nhóm theo chủ đề ngữ pháp, mỗi nhóm 4 mẫu.
+- 5 cấp độ JLPT: **N5, N4, N3, N2, N1**. Mỗi cấp độ có 40 mẫu câu (tổng 200), chia thành 10 nhóm theo chủ đề ngữ pháp, mỗi nhóm 4 mẫu.
 - Mỗi cấp độ có tên, mô tả, ghi chú phạm vi thi JLPT (`exam_note`) và biểu tượng riêng.
-- Mỗi mẫu câu gồm: `key` (`n5:01` … `n1:20`), `level`, `group`, `pattern` (mẫu câu), `meaning` (nghĩa tiếng Việt), `formation` (cấu tạo), `usage` (cách dùng), `example_jp`, `example_reading`, `example_meaning`.
+- Mỗi mẫu câu gồm: `key` (`n5:01` … `n1:40`), `level`, `group`, `pattern` (mẫu câu), `meaning` (nghĩa tiếng Việt), `formation` (cấu tạo), `usage` (cách dùng), `example_jp`, `example_reading`, `example_meaning`.
 - Nội dung N5 bám sát phạm vi JLPT N5 (câu danh từ, trợ từ cơ bản, thể ます, tính từ, mong muốn, tồn tại, so sánh, lời mời); N4–N1 mở rộng theo syllabus ngữ pháp JLPT tương ứng.
+- Quản lý nội dung trực tiếp trong DB: sửa `sentence_patterns` (hoặc `sentence_levels` / `sentence_groups`) là `/api/sentences` cập nhật ngay, không cần sửa code hay build lại frontend. Khi bảng `sentence_patterns` còn trống, backend nạp snapshot `backend/sentence_seed.json`; sau khi có dữ liệu thì không ghi đè các chỉnh sửa trong DB.
 
 Ba chế độ học:
 
@@ -265,9 +267,9 @@ Ba chế độ học:
 
 Lưu tiến độ và điểm:
 
-- Khóa tiến độ dạng `n5:01` … `n1:20`, lưu trong bảng `sentence_progress` (`user_id`, `item_key`, `learned`, `updated_at`; `item_key` dùng `utf8mb4_bin`; khóa duy nhất `(user_id, item_key)`).
+- Khóa tiến độ dạng `n5:01` … `n1:40`, lưu trong bảng `sentence_progress` (`user_id`, `item_key`, `learned`, `updated_at`; `item_key` dùng `utf8mb4_bin`; khóa duy nhất `(user_id, item_key)`).
 - Mỗi mẫu câu đánh dấu “Đã nhớ” lần đầu được cộng `+2` điểm kinh nghiệm (`kind = "sentence"`, `ref = "sentence:" + key`). Bỏ đánh dấu hoặc học lại không trừ điểm và không cộng thêm; khóa không hợp lệ trả `404`.
-- Điểm cấu trúc câu xuất hiện trong `/api/score` ở hạng mục **Học cấu trúc câu** (`sentence`), cùng hai huy hiệu: `sentence_25` (nhớ 25 mẫu) và `sentence_100` (nhớ toàn bộ 100 mẫu).
+- Điểm cấu trúc câu xuất hiện trong `/api/score` ở hạng mục **Học cấu trúc câu** (`sentence`), cùng ba huy hiệu: `sentence_25` (nhớ 25 mẫu), `sentence_100` (nhớ 100 mẫu) và `sentence_200` (nhớ toàn bộ 200 mẫu).
 - Trang chính (bundle phục hồi) có liên kết **🧩 Cấu trúc câu** trên thanh điều khiển phiên để mở `/sentences`.
 
 ### Endpoint cấu trúc câu
@@ -299,10 +301,11 @@ Các bảng chính (schema được tạo/cập nhật trong `backend/seed.py`; 
 - `vocab`: từ tiếng Nhật, cách đọc, nghĩa, chủ đề và ngày học.
 - `progress`: trạng thái đã nhớ của từng từ theo từng user.
 - `kana_progress`: trạng thái đã nhớ của từng chữ Kana/Kanji theo user (`item_key` dùng collation `utf8mb4_bin`, `learned`, `updated_at`, khóa duy nhất theo `(user_id, item_key)`).
+- `sentence_levels`, `sentence_groups`, `sentence_patterns`: dữ liệu cấu trúc câu N5–N1 (cấp độ, nhóm và 200 mẫu câu) để quản lý trực tiếp trong DB; `item_key` trong `sentence_patterns` dùng collation `utf8mb4_bin`.
 - `sentence_progress`: trạng thái đã nhớ của từng mẫu câu N5–N1 theo user (`item_key` dùng collation `utf8mb4_bin`, `learned`, `updated_at`, khóa duy nhất theo `(user_id, item_key)`).
 - `quiz_results`, `boss_results`: kết quả hoạt động theo user.
 
-Dữ liệu giáo trình được định nghĩa chủ yếu trong `backend/curriculum.py` và `backend/curriculum_n5.py`, sau đó nạp bởi `backend/seed.py`. Không cần nhập thủ công 750 từ vào `init.sql`. Dữ liệu Kana và Kanji nằm trong `backend/kana.py`; dữ liệu 100 mẫu câu N5–N1 nằm trong `backend/sentences.py` — cả hai không cần seed vào DB, chỉ cần bảng tiến độ tương ứng.
+Dữ liệu giáo trình được định nghĩa chủ yếu trong `backend/curriculum.py` và `backend/curriculum_n5.py`, sau đó nạp bởi `backend/seed.py`. Không cần nhập thủ công 750 từ vào `init.sql`. Dữ liệu Kana và Kanji nằm trong `backend/kana.py` (không seed vào DB, chỉ có bảng tiến độ tương ứng). Dữ liệu 200 mẫu câu N5–N1 được lưu trong database ở ba bảng `sentence_levels`, `sentence_groups`, `sentence_patterns`; `backend/seed.py` chỉ nạp snapshot `backend/sentence_seed.json` một lần khi các bảng này đang trống, sau đó DB là nguồn dữ liệu chính.
 
 ## 11. Điểm kinh nghiệm, cấp độ và huy hiệu
 
@@ -321,7 +324,7 @@ Các hạng mục điểm (`CATEGORIES`):
 | `roleplay` | Nhập vai | Điểm theo số sao, +30 điểm lần đầu hoàn thành mỗi kịch bản |
 
 - `GET /api/score` trả tổng điểm, cấp độ hiện tại và tiến độ tới cấp kế tiếp, phân rã điểm/count theo 7 hạng mục, danh sách huy hiệu, lịch sử 20 sự kiện gần nhất và chuỗi ngày học.
-- Huy hiệu gồm: bước đầu tiên, từ vựng (50/300 từ), bảng chữ Hiragana/Katakana, 50 chữ Kanji, **Thợ ghép câu** (`sentence_25`), **Kiến trúc sư câu** (`sentence_100`), quiz, Boss, trò chơi, nhập vai và chuỗi ngày học.
+- Huy hiệu gồm: bước đầu tiên, từ vựng (50/300 từ), bảng chữ Hiragana/Katakana, 50 chữ Kanji, **Thợ ghép câu** (`sentence_25`), **Kiến trúc sư câu** (`sentence_100`), **Bậc thầy cấu trúc câu** (`sentence_200`), quiz, Boss, trò chơi, nhập vai và chuỗi ngày học.
 - Điểm trò chơi có giới hạn 300 điểm/ngày; các hiệu chỉnh điểm khác đều diễn ra trên server, client không thể tự khai báo điểm.
 
 ## 12. Các file thường cần sửa
@@ -332,7 +335,7 @@ Các hạng mục điểm (`CATEGORIES`):
 | Luật điểm, cấp độ, huy hiệu | `backend/scoring.py` |
 | Nội dung giáo trình | `backend/curriculum.py`, `backend/curriculum_n5.py` |
 | Dữ liệu Kana / Kanji N5 | `backend/kana.py` |
-| Dữ liệu cấu trúc câu N5–N1 | `backend/sentences.py` |
+| Dữ liệu cấu trúc câu N5–N1 | Bảng DB `sentence_levels`, `sentence_groups`, `sentence_patterns` (helper đọc: `backend/sentences.py`; snapshot bootstrap: `backend/sentence_seed.json`) |
 | Boss / nhập vai | `backend/bosses.py`, `backend/roleplay.py` |
 | Schema khởi tạo | `init.sql` và logic nâng cấp trong `backend/seed.py` |
 | Giao diện React chuẩn | `frontend/src/App.jsx`, `frontend/src/App.css` (sau khi khôi phục `App.jsx`) |
@@ -349,3 +352,14 @@ Các hạng mục điểm (`CATEGORIES`):
 - Dùng migration có kiểm soát khi thay đổi schema; không dựa vào việc xóa volume để cập nhật dữ liệu.
 - Mọi API nghiệp vụ đều yêu cầu `Authorization: Bearer <token>`; khi gặp `401`, hãy đăng nhập lại hoặc kiểm tra token/phiên trong `localStorage` (`jpnl_token`), không tắt `protect_api()` trong `backend/app.py`.
 - Trước khi phát hành frontend production, khôi phục mã nguồn React đầy đủ và thay bundle tạm `public/recovery/` bằng bản build từ source đã được kiểm chứng.
+
+## 14. Kiểm thử (shift-left)
+
+- Test được đặt ngay trong repo tại `backend/tests/` và chạy bằng thư viện chuẩn `unittest`:
+  ```bash
+  python -m unittest discover -s backend/tests -v
+  ```
+- `test_sentence_seed.py`: kiểm tra nhanh snapshot `backend/sentence_seed.json` không cần DB (5 cấp, 10 nhóm/cấp, 40 mẫu/cấp, khóa liên tục `n5:01`…`n1:40`, không trùng mẫu, không thiếu trường).
+- `test_sentences_api.py`: kiểm tra API cấu trúc câu trên DB thật (bắt buộc đăng nhập, payload 200 mẫu, tiến độ/điểm/huy hiệu, và xác nhận dữ liệu lấy từ DB: thêm dòng thử vào `sentence_patterns` là API thấy ngay, seed không ghi đè).
+- `test_kana_api.py`: kiểm tra API Kana/Kanji và tiến độ.
+- Workflow CI `.github/workflows/backend-tests.yml` tự chạy toàn bộ test trên mỗi lần push/pull request với MySQL 8 tạm.

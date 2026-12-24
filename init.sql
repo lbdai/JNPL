@@ -113,5 +113,53 @@ CREATE TABLE IF NOT EXISTS sentence_progress (
     FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE
 ) DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
+-- Sentence-pattern (grammar) curriculum stored in DB for direct management.
+CREATE TABLE IF NOT EXISTS sentence_levels (
+    id VARCHAR(10) PRIMARY KEY,
+    label VARCHAR(20) NOT NULL,
+    name VARCHAR(100) NOT NULL,
+    jp VARCHAR(100) NOT NULL,
+    emoji VARCHAR(16) NOT NULL,
+    exam VARCHAR(50) NOT NULL,
+    description TEXT NOT NULL,
+    exam_note TEXT NOT NULL,
+    position INT NOT NULL DEFAULT 0,
+    KEY idx_sentence_levels_position (position)
+) DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+CREATE TABLE IF NOT EXISTS sentence_groups (
+    id VARCHAR(20) PRIMARY KEY,
+    level_id VARCHAR(10) NOT NULL,
+    title VARCHAR(150) NOT NULL,
+    emoji VARCHAR(16) NOT NULL,
+    tip TEXT NOT NULL,
+    position INT NOT NULL DEFAULT 0,
+    KEY idx_sentence_groups_level (level_id, position),
+    CONSTRAINT fk_sentence_groups_level
+        FOREIGN KEY (level_id) REFERENCES sentence_levels(id) ON DELETE CASCADE
+) DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+CREATE TABLE IF NOT EXISTS sentence_patterns (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    item_key VARCHAR(32) COLLATE utf8mb4_bin NOT NULL,
+    level_id VARCHAR(10) NOT NULL,
+    group_id VARCHAR(20) NOT NULL,
+    position INT NOT NULL DEFAULT 0,
+    pattern VARCHAR(150) NOT NULL,
+    meaning VARCHAR(255) NOT NULL,
+    formation VARCHAR(255) NOT NULL,
+    usage_note TEXT NOT NULL,
+    example_jp VARCHAR(500) NOT NULL,
+    example_reading VARCHAR(500) NOT NULL,
+    example_meaning VARCHAR(500) NOT NULL,
+    UNIQUE KEY uq_sentence_item_key (item_key),
+    KEY idx_sentence_patterns_level (level_id, position),
+    KEY idx_sentence_patterns_group (group_id, position),
+    CONSTRAINT fk_sentence_patterns_level
+        FOREIGN KEY (level_id) REFERENCES sentence_levels(id) ON DELETE CASCADE,
+    CONSTRAINT fk_sentence_patterns_group
+        FOREIGN KEY (group_id) REFERENCES sentence_groups(id) ON DELETE CASCADE
+) DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
 -- Curriculum (25 sessions x 30 words + 1 sentence pattern/session) is seeded by
 -- the backend on startup (backend/app.py -> seed.py -> curriculum.py + curriculum_n5.py).

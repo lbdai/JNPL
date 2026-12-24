@@ -19,7 +19,7 @@ from auth import (
 from bosses import BOSSES, BOSS_BY_NUMBER, boss_public, required_correct
 from kana import KANA_INDEX, KANJI_INDEX, item_kind, kana_payload, kanji_payload
 from roleplay import SCENARIOS
-from sentences import SENTENCE_INDEX, sentence_payload
+from sentences import get_sentence_item, sentence_payload
 from scoring import (
     BOSS_FIRST_WIN_BONUS,
     BOSS_POINTS_PER_CORRECT,
@@ -299,12 +299,12 @@ def update_kana_progress():
 # ------------------------------------------------- sentence patterns (N5-N1) -
 @app.route("/api/sentences", methods=["GET"])
 def get_sentences():
-    """100 sentence patterns grouped by JLPT level N5-N1 (20 per level)."""
+    """200 sentence patterns grouped by JLPT level N5-N1 (40 per level)."""
     user_id = g.user["id"]
-    payload = sentence_payload()
     conn = get_db()
     try:
         cur = conn.cursor()
+        payload = sentence_payload(cur)
         cur.execute(
             "SELECT item_key FROM sentence_progress WHERE user_id = %s AND learned = 1 "
             "ORDER BY item_key",
@@ -350,15 +350,15 @@ def get_sentence_progress():
 def update_sentence_progress():
     data = request.get_json(silent=True) or {}
     key = str(data.get("key") or "").strip()
-    item = SENTENCE_INDEX.get(key)
-    if not item:
-        return jsonify({"error": "Mẫu câu này không có trong chương trình học."}), 404
     learned = bool(data.get("learned", True))
     user_id = g.user["id"]
 
     conn = get_db()
     try:
         cur = conn.cursor()
+        item = get_sentence_item(cur, key)
+        if not item:
+            return jsonify({"error": "Mẫu câu này không có trong chương trình học."}), 404
         cur.execute(
             "INSERT INTO sentence_progress (user_id, item_key, learned) "
             "VALUES (%s, %s, %s) "
