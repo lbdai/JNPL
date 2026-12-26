@@ -3,10 +3,12 @@ import { createRoot } from "react-dom/client";
 import KanaKanji from "./KanaKanji.jsx";
 import Sentences from "./Sentences.jsx";
 import VnAlphaBet from "./VnAlphaBet.jsx";
+import { StudyDayBar } from "./StudyDay.jsx";
 import "./kana.css";
 import "./kanaWriting.css";
 import "./sentences.css";
 import "./vnAlphaBet.css";
+import "./studyDay.css";
 
 const API = "/api";
 const TOKEN_KEY = "jpnl_token";
@@ -191,10 +193,27 @@ function showSessionControls(user) {
   document.body.appendChild(controls);
 }
 
+let studyHeaderRoot = null;
+
+// The learner page itself is rendered into #root by the recovered app bundle,
+// so the study-day header gets its own React root right above it (top of page).
+function mountStudyHeader() {
+  if (studyHeaderRoot) return;
+  let host = document.getElementById("jpnl-study-header");
+  if (!host) {
+    host = document.createElement("div");
+    host.id = "jpnl-study-header";
+    document.body.insertBefore(host, root);
+  }
+  studyHeaderRoot = createRoot(host);
+  studyHeaderRoot.render(<StudyDayBar reserveControls />);
+}
+
 async function startApp(user) {
   if (appStarted) return;
   appStarted = true;
   showSessionControls(user);
+  mountStudyHeader();
   root.innerHTML = `<div class="jpnl-auth-loading">Đang tải lộ trình học…</div>`;
   const css = document.createElement("link");
   css.rel = "stylesheet";
@@ -240,12 +259,14 @@ const currentPath = window.location.pathname.replace(/\/+$/, "") || "/";
 if (currentPath === "/vn-alpha-bet" || currentPath.startsWith("/vn-alpha-bet/")) {
   createRoot(root).render(
     <StrictMode>
+      <StudyDayBar />
       <VnAlphaBet />
     </StrictMode>
   );
 } else if (currentPath === "/kana" || currentPath.startsWith("/kana/")) {
   createRoot(root).render(
     <StrictMode>
+      <StudyDayBar />
       <KanaKanji />
     </StrictMode>
   );
@@ -257,6 +278,7 @@ if (currentPath === "/vn-alpha-bet" || currentPath.startsWith("/vn-alpha-bet/"))
 ) {
   createRoot(root).render(
     <StrictMode>
+      <StudyDayBar />
       <Sentences />
     </StrictMode>
   );
